@@ -1,0 +1,15 @@
+import Std
+
+namespace Knock062
+
+structure User where
+  name : String
+  active : Bool
+  deriving Repr
+
+def deactivate (u : User) : User := by
+  exact { u with active := false }
+
+#eval deactivate ⟨"Alice", true⟩
+
+end Knock062

@@ -1,0 +1,1102 @@
+[
+  {
+    "id": 1,
+    "chapter": 1,
+    "title": {
+      "ja": "Hello, World!を出力する",
+      "en": "Print Hello, World!"
+    },
+    "description": {
+      "ja": "greeting に文字列 Hello, World! を入れ、#eval で表示しよう。",
+      "en": "Define greeting as the string Hello, World! and display it with #eval."
+    },
+    "hint": {
+      "ja": "文字列リテラルは二重引用符で囲む。",
+      "en": "Use double quotes for a string literal."
+    },
+    "explanation": {
+      "ja": "def は名前付きの値を定義し、#eval は式を評価する。",
+      "en": "A def introduces a named value; #eval evaluates an expression."
+    },
+    "exercise": "import Std\n\nnamespace Knock001\n\ndef greeting : String := sorry\n\n-- TODO: 定義した値を評価する / evaluate the definition\n-- #eval greeting\n\nend Knock001\n",
+    "solution": "import Std\n\nnamespace Knock001\n\ndef greeting : String := \"Hello, World!\"\n\n#eval greeting\n\nend Knock001\n"
+  },
+  {
+    "id": 2,
+    "chapter": 1,
+    "title": {
+      "ja": "式の型を確認する",
+      "en": "Inspect the type of an expression"
+    },
+    "description": {
+      "ja": "以下の List.map の式を #check で調べる。結果の型を resultType に定義せよ。",
+      "en": "Use #check to inspect this List.map expression, then define resultType as its type."
+    },
+    "hint": {
+      "ja": "各要素は Nat であり、map は要素に関数を適用してリストを返す。",
+      "en": "Each element is a Nat, and map returns a list of the transformed elements."
+    },
+    "explanation": {
+      "ja": "#check は評価ではなく型を表示する。List Nat は自然数のリストの型である。",
+      "en": "#check displays a type rather than evaluating the expression. List Nat is the type of a list of natural numbers."
+    },
+    "exercise": "import Std\n\nnamespace Knock002\n\n#check List.map (fun n : Nat => n + 1) [1, 2, 3]\n\ndef resultType : Type := sorry\n\nend Knock002\n",
+    "solution": "import Std\n\nnamespace Knock002\n\n#check List.map (fun n : Nat => n + 1) [1, 2, 3]\n\ndef resultType : Type := List Nat\n\nexample : resultType = List Nat := rfl\n\nend Knock002\n"
+  },
+  {
+    "id": 3,
+    "chapter": 1,
+    "title": {
+      "ja": "整数を加算する関数",
+      "en": "Add two integers"
+    },
+    "description": {
+      "ja": "2 つの Int を受け取り、その合計を返す add を実装せよ。",
+      "en": "Implement add, which accepts two Int values and returns their sum."
+    },
+    "hint": {
+      "ja": "引数 a と b に加算演算子 + を適用する。",
+      "en": "Apply the + operator to a and b."
+    },
+    "explanation": {
+      "ja": "Int は負の数を含む整数の型である。関数の引数と戻り値の型を明示できる。",
+      "en": "Int contains both positive and negative integers. A function can declare its parameter and return types explicitly."
+    },
+    "exercise": "import Std\n\nnamespace Knock003\n\ndef add (a b : Int) : Int := sorry\n\n-- #eval add (-2) 5\n\nend Knock003\n",
+    "solution": "import Std\n\nnamespace Knock003\n\ndef add (a b : Int) : Int := a + b\n\n#eval add (-2) 5\nexample : add (-2) 5 = 3 := rfl\n\nend Knock003\n"
+  },
+  {
+    "id": 4,
+    "chapter": 1,
+    "title": {
+      "ja": "ローカル変数を使う",
+      "en": "Use local bindings"
+    },
+    "description": {
+      "ja": "長方形の面積を計算する。width と height の積を let でローカル変数 area に束縛し、その値を返せ。",
+      "en": "Calculate the area of a rectangle by binding width times height to a local name area using let, then returning it."
+    },
+    "hint": {
+      "ja": "let area := ... に続けて area を返す。",
+      "en": "Use let area := ... followed by area."
+    },
+    "explanation": {
+      "ja": "let は関数の中で途中の計算結果に名前を付ける。外部に値を定義せず読みやすさを高められる。",
+      "en": "A let binding names an intermediate expression locally and can make a calculation more readable."
+    },
+    "exercise": "import Std\n\nnamespace Knock004\n\ndef rectangleArea (width height : Nat) : Nat := sorry\n\n-- #eval rectangleArea 4 5\n\nend Knock004\n",
+    "solution": "import Std\n\nnamespace Knock004\n\ndef rectangleArea (width height : Nat) : Nat :=\n  let area := width * height\n  area\n\n#eval rectangleArea 4 5\n\nend Knock004\n"
+  },
+  {
+    "id": 5,
+    "chapter": 1,
+    "title": {
+      "ja": "偶数・奇数を判定する",
+      "en": "Classify even and odd numbers"
+    },
+    "description": {
+      "ja": "自然数 n が偶数なら even、奇数なら odd という文字列を返す関数を作れ。",
+      "en": "Return the string even for an even natural number n and odd otherwise."
+    },
+    "hint": {
+      "ja": "n % 2 = 0 という条件と if ... then ... else を使う。",
+      "en": "Use the condition n % 2 = 0 with if ... then ... else."
+    },
+    "explanation": {
+      "ja": "Nat の剰余で偶奇を判定できる。Lean の if は両分岐とも同じ型の値を返す式である。",
+      "en": "A natural number’s remainder modulo 2 determines its parity. Both branches of Lean’s if expression return the same type."
+    },
+    "exercise": "import Std\n\nnamespace Knock005\n\ndef parity (n : Nat) : String := sorry\n\n-- #eval parity 7\n\nend Knock005\n",
+    "solution": "import Std\n\nnamespace Knock005\n\ndef parity (n : Nat) : String :=\n  if n % 2 = 0 then \"even\" else \"odd\"\n\n#eval parity 7\n#eval parity 8\n\nend Knock005\n"
+  },
+  {
+    "id": 6,
+    "chapter": 1,
+    "title": {
+      "ja": "ペアの要素を入れ替える",
+      "en": "Swap a pair"
+    },
+    "description": {
+      "ja": "(Nat × String) 型のペアを受け取り、(String × Nat) 型の逆順のペアを返せ。",
+      "en": "Accept a pair of type Nat × String and return the reversed pair of type String × Nat."
+    },
+    "hint": {
+      "ja": "ペアの .1 と .2 でそれぞれの要素を取り出せる。",
+      "en": "A pair’s .1 and .2 projections retrieve its two elements."
+    },
+    "explanation": {
+      "ja": "× は直積型 Prod の表記である。二つの要素が異なる型でもペアにできる。",
+      "en": "The × notation denotes the product type Prod. The two components can have different types."
+    },
+    "exercise": "import Std\n\nnamespace Knock006\n\ndef swap (p : Nat × String) : String × Nat := sorry\n\n-- #eval swap (42, \"Lean\")\n\nend Knock006\n",
+    "solution": "import Std\n\nnamespace Knock006\n\ndef swap (p : Nat × String) : String × Nat := (p.2, p.1)\n\n#eval swap (42, \"Lean\")\n\nend Knock006\n"
+  },
+  {
+    "id": 7,
+    "chapter": 1,
+    "title": {
+      "ja": "曜日によって処理を分ける",
+      "en": "Match on days of the week"
+    },
+    "description": {
+      "ja": "曜日型を使い、土曜日・日曜日は weekend、それ以外は weekday を返す関数を実装せよ。",
+      "en": "Using the Weekday type, return weekend for Saturday or Sunday and weekday for the other days."
+    },
+    "hint": {
+      "ja": "match d with で .sat、.sun、その他 _ に分ける。",
+      "en": "Use match d with and handle .sat, .sun, and the remaining cases with _."
+    },
+    "explanation": {
+      "ja": "inductive で有限の選択肢を表し、match は網羅的に場合分けする。",
+      "en": "An inductive type represents the choices, and match performs an exhaustive case analysis."
+    },
+    "exercise": "import Std\n\nnamespace Knock007\n\ninductive Weekday where\n  | mon | tue | wed | thu | fri | sat | sun\n\ndef dayKind (d : Weekday) : String := sorry\n\n-- #eval dayKind .sat\n\nend Knock007\n",
+    "solution": "import Std\n\nnamespace Knock007\n\ninductive Weekday where\n  | mon | tue | wed | thu | fri | sat | sun\n\ndef dayKind (d : Weekday) : String :=\n  match d with\n  | .sat => \"weekend\"\n  | .sun => \"weekend\"\n  | _ => \"weekday\"\n\n#eval dayKind .sat\n#eval dayKind .mon\n\nend Knock007\n"
+  },
+  {
+    "id": 8,
+    "chapter": 1,
+    "title": {
+      "ja": "リストの要素数を数える",
+      "en": "Count list elements"
+    },
+    "description": {
+      "ja": "自然数のリスト xs の要素数を返せ。",
+      "en": "Return the number of elements in the list of natural numbers xs."
+    },
+    "hint": {
+      "ja": "標準ライブラリの List.length を使う。",
+      "en": "Use List.length from the standard library."
+    },
+    "explanation": {
+      "ja": "List は任意の長さの同じ型の要素を保持する。length は要素数の Nat を返す。",
+      "en": "List holds any number of elements of one type. Its length function returns a Nat."
+    },
+    "exercise": "import Std\n\nnamespace Knock008\n\ndef count (xs : List Nat) : Nat := sorry\n\n-- #eval count [1, 2, 3]\n\nend Knock008\n",
+    "solution": "import Std\n\nnamespace Knock008\n\ndef count (xs : List Nat) : Nat := xs.length\n\n#eval count [1, 2, 3]\nexample : count ([] : List Nat) = 0 := rfl\n\nend Knock008\n"
+  },
+  {
+    "id": 9,
+    "chapter": 1,
+    "title": {
+      "ja": "値が存在しない場合を表す",
+      "en": "Represent an optional value"
+    },
+    "description": {
+      "ja": "リストの先頭要素を Option Nat として取得せよ。空リストでは none を返す。",
+      "en": "Return the first list element as Option Nat, or none for an empty list."
+    },
+    "hint": {
+      "ja": "match xs with の [] と x :: _ を分ける。",
+      "en": "Match on [] and x :: _."
+    },
+    "explanation": {
+      "ja": "Option は値がある場合 some x とない場合 none を表現し、呼び出し側に失敗の処理を促す。",
+      "en": "Option uses some x for a present value and none for absence, making the missing-value case explicit."
+    },
+    "exercise": "import Std\n\nnamespace Knock009\n\ndef first (xs : List Nat) : Option Nat := sorry\n\n-- #eval first []\n-- #eval first [9, 2]\n\nend Knock009\n",
+    "solution": "import Std\n\nnamespace Knock009\n\ndef first (xs : List Nat) : Option Nat :=\n  match xs with\n  | [] => none\n  | x :: _ => some x\n\n#eval first []\n#eval first [9, 2]\n\nend Knock009\n"
+  },
+  {
+    "id": 10,
+    "chapter": 1,
+    "title": {
+      "ja": "無名関数を定義する",
+      "en": "Define an anonymous function"
+    },
+    "description": {
+      "ja": "引数を 2 倍にする関数 twice を fun を使って定義せよ。",
+      "en": "Define twice, a function that doubles its argument, using fun."
+    },
+    "hint": {
+      "ja": "fun n => ... は引数 n のラムダ式。",
+      "en": "The expression fun n => ... is a lambda with parameter n."
+    },
+    "explanation": {
+      "ja": "関数は値であり、変数に束縛することも別の関数に渡すこともできる。",
+      "en": "Functions are values: they can be bound to names and passed to other functions."
+    },
+    "exercise": "import Std\n\nnamespace Knock010\n\ndef twice : Nat → Nat := sorry\n\n-- #eval twice 21\n\nend Knock010\n",
+    "solution": "import Std\n\nnamespace Knock010\n\ndef twice : Nat → Nat := fun n => n * 2\n\n#eval twice 21\n\nend Knock010\n"
+  },
+  {
+    "id": 11,
+    "chapter": 2,
+    "title": {
+      "ja": "1 から n までの合計",
+      "en": "Sum integers from 1 to n"
+    },
+    "description": {
+      "ja": "0 の場合は 0 を返し、n+1 の場合はそれまでの合計に n+1 を足す再帰関数 sumTo を実装せよ。",
+      "en": "Implement recursive sumTo: return 0 at 0 and add n+1 to the previous sum at n+1."
+    },
+    "hint": {
+      "ja": "Nat のパターン 0 と n + 1 を使える。",
+      "en": "Use the Nat patterns 0 and n + 1."
+    },
+    "explanation": {
+      "ja": "自然数が小さくなる再帰を定義できる。再帰が確実に終了する形になっている。",
+      "en": "The recursive argument decreases, so this definition terminates."
+    },
+    "exercise": "import Std\n\nnamespace Knock011\n\ndef sumTo : Nat → Nat\n  | 0 => 0\n  | n + 1 => sorry\n\n-- #eval sumTo 5\n\nend Knock011\n",
+    "solution": "import Std\n\nnamespace Knock011\n\ndef sumTo : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumTo n + (n + 1)\n\n#eval sumTo 5\nexample : sumTo 5 = 15 := rfl\n\nend Knock011\n"
+  },
+  {
+    "id": 12,
+    "chapter": 2,
+    "title": {
+      "ja": "階乗を計算する",
+      "en": "Compute a factorial"
+    },
+    "description": {
+      "ja": "0! = 1、(n+1)! = (n+1) × n! という定義で factorial を実装せよ。",
+      "en": "Implement factorial with 0! = 1 and (n+1)! = (n+1) × n!."
+    },
+    "hint": {
+      "ja": "sumTo と同様に、再帰呼び出しの引数を n にする。",
+      "en": "As with sumTo, pass the smaller argument n in the recursive call."
+    },
+    "explanation": {
+      "ja": "基底条件と再帰条件を定義する。Nat のパターンマッチが再帰的な計算に利用できる。",
+      "en": "Define a base case and a recursive case. Pattern matching on Nat supports recursive computation."
+    },
+    "exercise": "import Std\n\nnamespace Knock012\n\ndef factorial : Nat → Nat\n  | 0 => 1\n  | n + 1 => sorry\n\n-- #eval factorial 5\n\nend Knock012\n",
+    "solution": "import Std\n\nnamespace Knock012\n\ndef factorial : Nat → Nat\n  | 0 => 1\n  | n + 1 => (n + 1) * factorial n\n\n#eval factorial 5\nexample : factorial 5 = 120 := rfl\n\nend Knock012\n"
+  },
+  {
+    "id": 13,
+    "chapter": 2,
+    "title": {
+      "ja": "フィボナッチ数を求める",
+      "en": "Compute Fibonacci numbers"
+    },
+    "description": {
+      "ja": "F(0)=0、F(1)=1、F(n+2)=F(n+1)+F(n) を満たす再帰関数を実装せよ。",
+      "en": "Implement the recurrence F(0)=0, F(1)=1, F(n+2)=F(n+1)+F(n)."
+    },
+    "hint": {
+      "ja": "n + 2 の場合は、それより小さい 2 つの引数で再帰する。",
+      "en": "In the n + 2 branch, recurse at the two smaller arguments."
+    },
+    "explanation": {
+      "ja": "この単純な定義は再帰的に計算する。大きな入力の効率改善は別の課題になる。",
+      "en": "This direct definition computes recursively. Optimizing large inputs is a separate problem."
+    },
+    "exercise": "import Std\n\nnamespace Knock013\n\ndef fib : Nat → Nat\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => sorry\n\n-- #eval fib 8\n\nend Knock013\n",
+    "solution": "import Std\n\nnamespace Knock013\n\ndef fib : Nat → Nat\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => fib (n + 1) + fib n\n\n#eval fib 8\nexample : fib 8 = 21 := rfl\n\nend Knock013\n"
+  },
+  {
+    "id": 14,
+    "chapter": 2,
+    "title": {
+      "ja": "map を自作する",
+      "en": "Implement map"
+    },
+    "description": {
+      "ja": "関数 f : α → β をリストの全要素に順番に適用する myMap を実装せよ。",
+      "en": "Implement myMap, applying f : α → β to every list element in order."
+    },
+    "hint": {
+      "ja": "空リストは空リスト。x :: xs なら f x と再帰結果を :: でつなぐ。",
+      "en": "Return [] for []; for x :: xs, prepend f x to the recursive result using ::."
+    },
+    "explanation": {
+      "ja": "型変数 α と β により任意の要素型に同じ定義を使える。関数を引数として受け取る高階関数である。",
+      "en": "Type variables α and β make this definition reusable across element types. It is a higher-order function."
+    },
+    "exercise": "import Std\n\nnamespace Knock014\n\ndef myMap {α β : Type} (f : α → β) : List α → List β\n  | [] => []\n  | x :: xs => sorry\n\n-- #eval myMap (fun n : Nat => n * 2) [1, 2, 3]\n\nend Knock014\n",
+    "solution": "import Std\n\nnamespace Knock014\n\ndef myMap {α β : Type} (f : α → β) : List α → List β\n  | [] => []\n  | x :: xs => f x :: myMap f xs\n\n#eval myMap (fun n : Nat => n * 2) [1, 2, 3]\n\nend Knock014\n"
+  },
+  {
+    "id": 15,
+    "chapter": 2,
+    "title": {
+      "ja": "filter を自作する",
+      "en": "Implement filter"
+    },
+    "description": {
+      "ja": "Bool を返す判定関数 p が true となる要素だけを、元の順序で残す myFilter を実装せよ。",
+      "en": "Implement myFilter, retaining exactly the elements for which the Boolean predicate p is true, preserving their order."
+    },
+    "hint": {
+      "ja": "p x を if で調べ、x を残すか除外するか決める。どちらの分岐でも残りを再帰処理する。",
+      "en": "Use if to inspect p x, keeping or dropping x, and recurse on the tail in either case."
+    },
+    "explanation": {
+      "ja": "filter は各要素を選択する高階関数である。既存要素だけを保持する。",
+      "en": "filter is a higher-order function that selects elements and keeps only existing input elements."
+    },
+    "exercise": "import Std\n\nnamespace Knock015\n\ndef myFilter {α : Type} (p : α → Bool) : List α → List α\n  | [] => []\n  | x :: xs => sorry\n\n-- #eval myFilter (fun n : Nat => n % 2 == 0) [1, 2, 3, 4]\n\nend Knock015\n",
+    "solution": "import Std\n\nnamespace Knock015\n\ndef myFilter {α : Type} (p : α → Bool) : List α → List α\n  | [] => []\n  | x :: xs => if p x then x :: myFilter p xs else myFilter p xs\n\n#eval myFilter (fun n : Nat => n % 2 == 0) [1, 2, 3, 4]\n\nend Knock015\n"
+  },
+  {
+    "id": 16,
+    "chapter": 2,
+    "title": {
+      "ja": "foldl を自作する",
+      "en": "Implement a left fold"
+    },
+    "description": {
+      "ja": "初期値 acc から始め、左から各要素 x に f acc x を適用してリストを集約せよ。",
+      "en": "Starting at acc, aggregate the list from left to right by applying f acc x to each element."
+    },
+    "hint": {
+      "ja": "x :: xs では更新された累積値 f acc x を次の再帰呼び出しに渡す。",
+      "en": "For x :: xs, pass the updated accumulator f acc x into the recursive call."
+    },
+    "explanation": {
+      "ja": "foldl は集計や状態の更新を一般化する。累積値を引数に受け取り、末尾再帰で処理する。",
+      "en": "foldl generalizes aggregation and state updates, carrying the accumulator through tail-recursive calls."
+    },
+    "exercise": "import Std\n\nnamespace Knock016\n\ndef myFoldl {α β : Type} (f : β → α → β) (acc : β) : List α → β\n  | [] => acc\n  | x :: xs => sorry\n\n-- #eval myFoldl (fun a x : Nat => a + x) 0 [1, 2, 3]\n\nend Knock016\n",
+    "solution": "import Std\n\nnamespace Knock016\n\ndef myFoldl {α β : Type} (f : β → α → β) (acc : β) : List α → β\n  | [] => acc\n  | x :: xs => myFoldl f (f acc x) xs\n\n#eval myFoldl (fun a x : Nat => a + x) 0 [1, 2, 3]\n\nend Knock016\n"
+  },
+  {
+    "id": 17,
+    "chapter": 2,
+    "title": {
+      "ja": "リストを逆順にする",
+      "en": "Reverse a list"
+    },
+    "description": {
+      "ja": "リストの要素を逆順にする myReverse を再帰的に定義せよ。",
+      "en": "Define myReverse recursively to reverse the order of list elements."
+    },
+    "hint": {
+      "ja": "先頭 x は残りを逆順にした結果の末尾に ++ [x] で付ける。",
+      "en": "Append the head x to the end of the reversed tail using ++ [x]."
+    },
+    "explanation": {
+      "ja": "再帰の後に元の先頭を末尾へ移す。この定義は分かりやすいが、append を繰り返すため効率には注意が必要。",
+      "en": "After recursively reversing the tail, move the original head to the end. This definition is simple but repeated append calls can be inefficient."
+    },
+    "exercise": "import Std\n\nnamespace Knock017\n\ndef myReverse {α : Type} : List α → List α\n  | [] => []\n  | x :: xs => sorry\n\n-- #eval myReverse [1, 2, 3]\n\nend Knock017\n",
+    "solution": "import Std\n\nnamespace Knock017\n\ndef myReverse {α : Type} : List α → List α\n  | [] => []\n  | x :: xs => myReverse xs ++ [x]\n\n#eval myReverse [1, 2, 3]\n\nend Knock017\n"
+  },
+  {
+    "id": 18,
+    "chapter": 2,
+    "title": {
+      "ja": "zip を実装する",
+      "en": "Implement zip"
+    },
+    "description": {
+      "ja": "2 つのリストの同じ位置の要素をペアにせよ。どちらかが空になると結果を打ち切る。",
+      "en": "Pair corresponding elements of two lists, stopping when either list is empty."
+    },
+    "hint": {
+      "ja": "2 つとも x :: xs, y :: ys の場合だけペアを作る。",
+      "en": "Construct a pair only when both lists are nonempty: x :: xs, y :: ys."
+    },
+    "explanation": {
+      "ja": "複数の引数を同時にパターンマッチし、結果の長さは短い方のリストに揃う。",
+      "en": "Pattern matching on multiple arguments lets the output stop at the shorter list."
+    },
+    "exercise": "import Std\n\nnamespace Knock018\n\ndef myZip {α β : Type} : List α → List β → List (α × β)\n  | x :: xs, y :: ys => sorry\n  | _, _ => []\n\n-- #eval myZip [1, 2, 3] [\"a\", \"b\"]\n\nend Knock018\n",
+    "solution": "import Std\n\nnamespace Knock018\n\ndef myZip {α β : Type} : List α → List β → List (α × β)\n  | x :: xs, y :: ys => (x, y) :: myZip xs ys\n  | _, _ => []\n\n#eval myZip [1, 2, 3] [\"a\", \"b\"]\n\nend Knock018\n"
+  },
+  {
+    "id": 19,
+    "chapter": 2,
+    "title": {
+      "ja": "関数を合成する",
+      "en": "Compose functions"
+    },
+    "description": {
+      "ja": "g : α → β と f : β → γ を受け取り、g を適用してから f を適用する合成関数を実装せよ。",
+      "en": "Given g : α → β and f : β → γ, implement their composition, applying g first and then f."
+    },
+    "hint": {
+      "ja": "fun x => f (g x) の形式で定義できる。",
+      "en": "Use a lambda of the form fun x => f (g x)."
+    },
+    "explanation": {
+      "ja": "関数の戻り値と別の関数の引数の型が一致するため、安全に合成できる。",
+      "en": "The result type of g matches the argument type of f, so the functions compose safely."
+    },
+    "exercise": "import Std\n\nnamespace Knock019\n\ndef compose {α β γ : Type} (f : β → γ) (g : α → β) : α → γ := sorry\n\n-- #eval compose (fun n : Nat => n * 2) (fun n : Nat => n + 1) 3\n\nend Knock019\n",
+    "solution": "import Std\n\nnamespace Knock019\n\ndef compose {α β γ : Type} (f : β → γ) (g : α → β) : α → γ := fun x => f (g x)\n\n#eval compose (fun n : Nat => n * 2) (fun n : Nat => n + 1) 3\n\nend Knock019\n"
+  },
+  {
+    "id": 20,
+    "chapter": 2,
+    "title": {
+      "ja": "商品の合計金額を求める",
+      "en": "Calculate an order total"
+    },
+    "description": {
+      "ja": "数量 qty と単価 unitPrice をもつ商品のリストから、各商品の数量×単価を合計せよ。単価は非負の最小通貨単位とする。",
+      "en": "Given items with qty and unitPrice, sum each quantity times its unit price. Use nonnegative minor currency units."
+    },
+    "hint": {
+      "ja": "items.foldl に加算する関数と初期値 0 を渡す。",
+      "en": "Pass an accumulation function and initial value 0 to items.foldl."
+    },
+    "explanation": {
+      "ja": "structure は関連するデータを名前付きフィールドにまとめる。整数の最小通貨単位を使うので浮動小数点丸めがない。",
+      "en": "A structure groups related data in named fields. Integer minor currency units avoid floating-point rounding."
+    },
+    "exercise": "import Std\n\nnamespace Knock020\n\nstructure Item where\n  qty : Nat\n  unitPrice : Nat\n\ndef total (items : List Item) : Nat := sorry\n\n-- #eval total [{qty := 2, unitPrice := 100}, {qty := 1, unitPrice := 50}]\n\nend Knock020\n",
+    "solution": "import Std\n\nnamespace Knock020\n\nstructure Item where\n  qty : Nat\n  unitPrice : Nat\n\ndef total (items : List Item) : Nat :=\n  items.foldl (fun acc item => acc + item.qty * item.unitPrice) 0\n\n#eval total [{qty := 2, unitPrice := 100}, {qty := 1, unitPrice := 50}]\nexample : total [{qty := 2, unitPrice := 100}, {qty := 1, unitPrice := 50}] = 250 := rfl\n\nend Knock020\n"
+  },
+  {
+    "id": 21,
+    "chapter": 3,
+    "title": {
+      "ja": "命題の恒等性",
+      "en": "Prove the identity implication"
+    },
+    "description": {
+      "ja": "任意の命題 P について P → P を証明せよ。",
+      "en": "Prove P → P for any proposition P."
+    },
+    "hint": {
+      "ja": "intro で仮定 h : P を導入し、exact h でゴールを閉じる。",
+      "en": "Use intro to introduce h : P, then close the goal with exact h."
+    },
+    "explanation": {
+      "ja": "Prop の値は命題であり、その命題の項が証明となる。仮定をそのまま証明に使える。",
+      "en": "A Prop is a proposition, and a term of that proposition is its proof. The assumption itself proves the conclusion."
+    },
+    "exercise": "import Std\n\nnamespace Knock021\n\ntheorem identity (P : Prop) : P → P := by\n  sorry\n\nend Knock021\n",
+    "solution": "import Std\n\nnamespace Knock021\n\ntheorem identity (P : Prop) : P → P := by\n  intro h\n  exact h\n\nend Knock021\n"
+  },
+  {
+    "id": 22,
+    "chapter": 3,
+    "title": {
+      "ja": "含意をつなげる",
+      "en": "Compose implications"
+    },
+    "description": {
+      "ja": "P → Q と Q → R から P → R を証明せよ。",
+      "en": "From P → Q and Q → R, prove P → R."
+    },
+    "hint": {
+      "ja": "仮定 hp : P を導入して hpq hp を得る。その結果を hqr に渡す。",
+      "en": "Introduce hp : P, obtain hpq hp, then pass that proof to hqr."
+    },
+    "explanation": {
+      "ja": "含意を関数のように適用することで、証明を連鎖できる。",
+      "en": "Implications can be applied like functions, allowing proofs to be composed."
+    },
+    "exercise": "import Std\n\nnamespace Knock022\n\ntheorem implicationTrans (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R := by\n  sorry\n\nend Knock022\n",
+    "solution": "import Std\n\nnamespace Knock022\n\ntheorem implicationTrans (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R := by\n  intro hp\n  exact hqr (hpq hp)\n\nend Knock022\n"
+  },
+  {
+    "id": 23,
+    "chapter": 3,
+    "title": {
+      "ja": "論理積を導入する",
+      "en": "Introduce conjunction"
+    },
+    "description": {
+      "ja": "P と Q がそれぞれ成立するとき、P ∧ Q を証明せよ。",
+      "en": "Given proofs of P and Q, prove P ∧ Q."
+    },
+    "hint": {
+      "ja": "constructor でゴールを P と Q に分ける。",
+      "en": "Use constructor to split the goal into P and Q."
+    },
+    "explanation": {
+      "ja": "論理積は両方の命題の証明を保持する。constructor で必要な証明を個別に埋められる。",
+      "en": "A conjunction contains proofs of both propositions. constructor creates one goal for each."
+    },
+    "exercise": "import Std\n\nnamespace Knock023\n\ntheorem andIntro (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by\n  sorry\n\nend Knock023\n",
+    "solution": "import Std\n\nnamespace Knock023\n\ntheorem andIntro (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by\n  constructor\n  · exact hp\n  · exact hq\n\nend Knock023\n"
+  },
+  {
+    "id": 24,
+    "chapter": 3,
+    "title": {
+      "ja": "論理積の交換法則",
+      "en": "Commute conjunction"
+    },
+    "description": {
+      "ja": "P ∧ Q が成立するなら Q ∧ P が成立することを証明せよ。",
+      "en": "Prove that P ∧ Q implies Q ∧ P."
+    },
+    "hint": {
+      "ja": "h.left と h.right でそれぞれの証明を取り出し、逆順に組み立てる。",
+      "en": "Extract the proofs with h.left and h.right and construct the conjunction in reverse order."
+    },
+    "explanation": {
+      "ja": "論理積から各成分を取り出すことができる。⟨証明1, 証明2⟩ は論理積を構築する。",
+      "en": "Conjunctions can be projected into their components. ⟨proof1, proof2⟩ constructs a conjunction."
+    },
+    "exercise": "import Std\n\nnamespace Knock024\n\ntheorem andSwap (P Q : Prop) (h : P ∧ Q) : Q ∧ P := by\n  sorry\n\nend Knock024\n",
+    "solution": "import Std\n\nnamespace Knock024\n\ntheorem andSwap (P Q : Prop) (h : P ∧ Q) : Q ∧ P := by\n  exact ⟨h.right, h.left⟩\n\nend Knock024\n"
+  },
+  {
+    "id": 25,
+    "chapter": 3,
+    "title": {
+      "ja": "論理和を導入する",
+      "en": "Introduce disjunction"
+    },
+    "description": {
+      "ja": "P が成立するなら P ∨ Q が成立することを証明せよ。",
+      "en": "Prove P ∨ Q given a proof of P."
+    },
+    "hint": {
+      "ja": "left で論理和の左側を選び、hp を使う。",
+      "en": "Choose the left alternative with left and use hp."
+    },
+    "explanation": {
+      "ja": "論理和は少なくとも片方の証明があれば成立する。left/right でどちらを証明するか選択できる。",
+      "en": "A disjunction needs a proof of at least one alternative. left and right select which proposition to prove."
+    },
+    "exercise": "import Std\n\nnamespace Knock025\n\ntheorem orIntro (P Q : Prop) (hp : P) : P ∨ Q := by\n  sorry\n\nend Knock025\n",
+    "solution": "import Std\n\nnamespace Knock025\n\ntheorem orIntro (P Q : Prop) (hp : P) : P ∨ Q := by\n  left\n  exact hp\n\nend Knock025\n"
+  },
+  {
+    "id": 26,
+    "chapter": 3,
+    "title": {
+      "ja": "論理和の交換法則",
+      "en": "Commute disjunction"
+    },
+    "description": {
+      "ja": "P ∨ Q が成立するなら Q ∨ P が成立することを、場合分けで証明せよ。",
+      "en": "Prove P ∨ Q implies Q ∨ P by considering both cases."
+    },
+    "hint": {
+      "ja": "cases h で inl と inr に分け、各場合で right または left を使う。",
+      "en": "Split h with cases into inl and inr; use right or left in the two cases."
+    },
+    "explanation": {
+      "ja": "論理和を利用するときは、どちらが成立したか不明なので両方の場合を処理する必要がある。",
+      "en": "When using a disjunction, we do not know which alternative holds, so both cases must be handled."
+    },
+    "exercise": "import Std\n\nnamespace Knock026\n\ntheorem orSwap (P Q : Prop) (h : P ∨ Q) : Q ∨ P := by\n  sorry\n\nend Knock026\n",
+    "solution": "import Std\n\nnamespace Knock026\n\ntheorem orSwap (P Q : Prop) (h : P ∨ Q) : Q ∨ P := by\n  cases h with\n  | inl hp =>\n    right\n    exact hp\n  | inr hq =>\n    left\n    exact hq\n\nend Knock026\n"
+  },
+  {
+    "id": 27,
+    "chapter": 3,
+    "title": {
+      "ja": "対偶を証明する",
+      "en": "Prove the contrapositive"
+    },
+    "description": {
+      "ja": "P → Q なら ¬Q → ¬P が成立することを証明せよ。",
+      "en": "Prove that P → Q implies ¬Q → ¬P."
+    },
+    "hint": {
+      "ja": "¬P は P → False の意味。P を仮定し、h によって Q を得て、¬Q と組み合わせる。",
+      "en": "¬P means P → False. Assume P, derive Q with h, then combine it with ¬Q."
+    },
+    "explanation": {
+      "ja": "対偶のこの方向は構成的に証明でき、排中律を仮定する必要がない。",
+      "en": "This direction of contraposition is constructive and does not need the law of excluded middle."
+    },
+    "exercise": "import Std\n\nnamespace Knock027\n\ntheorem contrapositive (P Q : Prop) (h : P → Q) : ¬Q → ¬P := by\n  sorry\n\nend Knock027\n",
+    "solution": "import Std\n\nnamespace Knock027\n\ntheorem contrapositive (P Q : Prop) (h : P → Q) : ¬Q → ¬P := by\n  intro hnq hp\n  exact hnq (h hp)\n\nend Knock027\n"
+  },
+  {
+    "id": 28,
+    "chapter": 3,
+    "title": {
+      "ja": "矛盾を導く",
+      "en": "Derive a contradiction"
+    },
+    "description": {
+      "ja": "P と ¬P が同時に仮定されたとき、False を導け。",
+      "en": "Derive False when both P and ¬P are assumed."
+    },
+    "hint": {
+      "ja": "hnp は P → False として hp に適用できる。",
+      "en": "Apply hnp, which means P → False, to hp."
+    },
+    "explanation": {
+      "ja": "False は証明不可能な命題を表す。矛盾した仮定から False を導くことで矛盾を明示する。",
+      "en": "False represents an uninhabited proposition. Deriving it exhibits the contradiction between assumptions."
+    },
+    "exercise": "import Std\n\nnamespace Knock028\n\ntheorem contradiction (P : Prop) (hp : P) (hnp : ¬P) : False := by\n  sorry\n\nend Knock028\n",
+    "solution": "import Std\n\nnamespace Knock028\n\ntheorem contradiction (P : Prop) (hp : P) (hnp : ¬P) : False := by\n  exact hnp hp\n\nend Knock028\n"
+  },
+  {
+    "id": 29,
+    "chapter": 3,
+    "title": {
+      "ja": "論理同値を証明する",
+      "en": "Prove a logical equivalence"
+    },
+    "description": {
+      "ja": "P ∧ Q と Q ∧ P が同値であることを証明せよ。",
+      "en": "Prove the equivalence of P ∧ Q and Q ∧ P."
+    },
+    "hint": {
+      "ja": "constructor で ↔ の順方向と逆方向に分ける。",
+      "en": "Split the ↔ goal into its forward and reverse directions using constructor."
+    },
+    "explanation": {
+      "ja": "論理同値を証明するには、双方の含意を証明する。",
+      "en": "To prove a logical equivalence, prove each implication separately."
+    },
+    "exercise": "import Std\n\nnamespace Knock029\n\ntheorem andComm (P Q : Prop) : (P ∧ Q) ↔ (Q ∧ P) := by\n  sorry\n\nend Knock029\n",
+    "solution": "import Std\n\nnamespace Knock029\n\ntheorem andComm (P Q : Prop) : (P ∧ Q) ↔ (Q ∧ P) := by\n  constructor\n  · intro h\n    exact ⟨h.2, h.1⟩\n  · intro h\n    exact ⟨h.2, h.1⟩\n\nend Knock029\n"
+  },
+  {
+    "id": 30,
+    "chapter": 3,
+    "title": {
+      "ja": "ド・モルガンの法則",
+      "en": "De Morgan’s law"
+    },
+    "description": {
+      "ja": "¬(P ∨ Q) と ¬P ∧ ¬Q の論理同値を証明せよ。",
+      "en": "Prove the equivalence between ¬(P ∨ Q) and ¬P ∧ ¬Q."
+    },
+    "hint": {
+      "ja": "順方向では Or.inl / Or.inr を使い、逆方向では P ∨ Q を場合分けする。",
+      "en": "Use Or.inl / Or.inr in the forward direction and split P ∨ Q in the reverse direction."
+    },
+    "explanation": {
+      "ja": "この形のド・モルガンの法則は構成的に証明できる。否定は False への関数として扱う。",
+      "en": "This form of De Morgan’s law is constructive. Negation is treated as a function into False."
+    },
+    "exercise": "import Std\n\nnamespace Knock030\n\ntheorem deMorgan (P Q : Prop) : ¬(P ∨ Q) ↔ (¬P ∧ ¬Q) := by\n  sorry\n\nend Knock030\n",
+    "solution": "import Std\n\nnamespace Knock030\n\ntheorem deMorgan (P Q : Prop) : ¬(P ∨ Q) ↔ (¬P ∧ ¬Q) := by\n  constructor\n  · intro h\n    constructor\n    · intro hp\n      exact h (Or.inl hp)\n    · intro hq\n      exact h (Or.inr hq)\n  · intro h hor\n    cases hor with\n    | inl hp => exact h.1 hp\n    | inr hq => exact h.2 hq\n\nend Knock030\n"
+  },
+  {
+    "id": 31,
+    "chapter": 4,
+    "title": {
+      "ja": "等式の反射性",
+      "en": "Prove reflexivity of equality"
+    },
+    "description": {
+      "ja": "任意の型 α と値 x : α について x = x を証明せよ。",
+      "en": "Prove x = x for any type α and value x : α."
+    },
+    "hint": {
+      "ja": "rfl は両辺が定義的に等しい等式を閉じる。",
+      "en": "rfl closes equality goals whose sides are definitionally equal."
+    },
+    "explanation": {
+      "ja": "rfl は反射性を利用し、Lean が計算や定義展開で同一と判断できる式を証明できる。",
+      "en": "rfl uses reflexivity and proves equations when Lean can identify the sides by computation and unfolding."
+    },
+    "exercise": "import Std\n\nnamespace Knock031\n\ntheorem eqRefl {α : Type} (x : α) : x = x := by\n  sorry\n\nend Knock031\n",
+    "solution": "import Std\n\nnamespace Knock031\n\ntheorem eqRefl {α : Type} (x : α) : x = x := by\n  rfl\n\nend Knock031\n"
+  },
+  {
+    "id": 32,
+    "chapter": 4,
+    "title": {
+      "ja": "等式を書き換える",
+      "en": "Rewrite with an equality"
+    },
+    "description": {
+      "ja": "a = b の仮定 h を使って a + 2 = b + 2 を証明せよ。",
+      "en": "Use h : a = b to prove a + 2 = b + 2."
+    },
+    "hint": {
+      "ja": "rw [h] で a を b に書き換える。",
+      "en": "Use rw [h] to rewrite a into b."
+    },
+    "explanation": {
+      "ja": "rw は証明済みの等式に基づいてゴールや仮定の式を書き換える。",
+      "en": "rw rewrites expressions in a goal or hypothesis using a proved equality."
+    },
+    "exercise": "import Std\n\nnamespace Knock032\n\ntheorem rewriteAdd (a b : Nat) (h : a = b) : a + 2 = b + 2 := by\n  sorry\n\nend Knock032\n",
+    "solution": "import Std\n\nnamespace Knock032\n\ntheorem rewriteAdd (a b : Nat) (h : a = b) : a + 2 = b + 2 := by\n  rw [h]\n\nend Knock032\n"
+  },
+  {
+    "id": 33,
+    "chapter": 4,
+    "title": {
+      "ja": "式を簡約する",
+      "en": "Simplify an expression"
+    },
+    "description": {
+      "ja": "任意のリスト xs について、([] ++ xs) ++ [] = xs を証明せよ。",
+      "en": "Prove ([] ++ xs) ++ [] = xs for any list xs."
+    },
+    "hint": {
+      "ja": "simp はリストの結合と空リストに関する簡約規則を使う。",
+      "en": "simp uses simplification rules for list append and empty lists."
+    },
+    "explanation": {
+      "ja": "simp は登録済みの等式や簡約規則を繰り返し適用し、不要な部分を取り除く。",
+      "en": "simp repeatedly applies registered equalities and simplification rules to remove unnecessary structure."
+    },
+    "exercise": "import Std\n\nnamespace Knock033\n\ntheorem simplifyAppend {α : Type} (xs : List α) : ([] ++ xs) ++ [] = xs := by\n  sorry\n\nend Knock033\n",
+    "solution": "import Std\n\nnamespace Knock033\n\ntheorem simplifyAppend {α : Type} (xs : List α) : ([] ++ xs) ++ [] = xs := by\n  simp\n\nend Knock033\n"
+  },
+  {
+    "id": 34,
+    "chapter": 4,
+    "title": {
+      "ja": "等式を段階的につなげる",
+      "en": "Chain equalities with calc"
+    },
+    "description": {
+      "ja": "a = b の仮定を使い a + 0 = b を calc で証明せよ。",
+      "en": "Use h : a = b and calc to prove a + 0 = b."
+    },
+    "hint": {
+      "ja": "まず Nat.add_zero a で a + 0 = a。その後 h で a = b。",
+      "en": "Use Nat.add_zero a for a + 0 = a, then h for a = b."
+    },
+    "explanation": {
+      "ja": "calc は証明を人間が読みやすい等式・関係の列に分割し、各ステップを検証する。",
+      "en": "calc presents a proof as a readable chain of equalities or relations, checking each step."
+    },
+    "exercise": "import Std\n\nnamespace Knock034\n\ntheorem calcExample (a b : Nat) (h : a = b) : a + 0 = b := by\n  sorry\n\nend Knock034\n",
+    "solution": "import Std\n\nnamespace Knock034\n\ntheorem calcExample (a b : Nat) (h : a = b) : a + 0 = b := by\n  calc\n    a + 0 = a := Nat.add_zero a\n    _ = b := h\n\nend Knock034\n"
+  },
+  {
+    "id": 35,
+    "chapter": 4,
+    "title": {
+      "ja": "既存の定理を使う",
+      "en": "Apply an existing theorem"
+    },
+    "description": {
+      "ja": "a ≤ b、b ≤ c から a ≤ c を、既存の推移律を用いて証明せよ。",
+      "en": "Use the existing transitivity theorem to prove a ≤ c from a ≤ b and b ≤ c."
+    },
+    "hint": {
+      "ja": "apply Nat.le_trans hab で残るゴールが b ≤ c になる。",
+      "en": "Use apply Nat.le_trans hab; the remaining goal is b ≤ c."
+    },
+    "explanation": {
+      "ja": "apply は定理の結論とゴールを照合して、必要な前提を新しいゴールにする。exact は一致したゴールを閉じる。",
+      "en": "apply matches a theorem’s conclusion to the goal and creates goals for any needed premises; exact closes a matching goal."
+    },
+    "exercise": "import Std\n\nnamespace Knock035\n\ntheorem leChain (a b c : Nat) (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := by\n  sorry\n\nend Knock035\n",
+    "solution": "import Std\n\nnamespace Knock035\n\ntheorem leChain (a b c : Nat) (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := by\n  apply Nat.le_trans hab\n  exact hbc\n\nend Knock035\n"
+  },
+  {
+    "id": 36,
+    "chapter": 4,
+    "title": {
+      "ja": "中間補題を作る",
+      "en": "Introduce an intermediate fact"
+    },
+    "description": {
+      "ja": "a = b、b = c を用いて a + 1 = c + 1 を証明せよ。途中で a = c を have として導くこと。",
+      "en": "Prove a + 1 = c + 1 from a = b and b = c. Introduce a = c as an intermediate have."
+    },
+    "hint": {
+      "ja": "Eq.trans hab hbc で a = c を作り、rw で書き換える。",
+      "en": "Derive a = c with Eq.trans hab hbc, then rewrite with rw."
+    },
+    "explanation": {
+      "ja": "have で中間的な証明に名前を付けると、証明を小さく分解できる。",
+      "en": "have names an intermediate proof, making it easier to divide an argument into small parts."
+    },
+    "exercise": "import Std\n\nnamespace Knock036\n\ntheorem intermediate (a b c : Nat) (hab : a = b) (hbc : b = c) : a + 1 = c + 1 := by\n  sorry\n\nend Knock036\n",
+    "solution": "import Std\n\nnamespace Knock036\n\ntheorem intermediate (a b c : Nat) (hab : a = b) (hbc : b = c) : a + 1 = c + 1 := by\n  have hac : a = c := Eq.trans hab hbc\n  rw [hac]\n\nend Knock036\n"
+  },
+  {
+    "id": 37,
+    "chapter": 4,
+    "title": {
+      "ja": "Bool の全ケースを証明する",
+      "en": "Prove all Boolean cases"
+    },
+    "description": {
+      "ja": "任意の Bool b について、Bool.not を 2 回適用すると元の値になることを証明せよ。",
+      "en": "Prove that applying Bool.not twice returns the original Bool b."
+    },
+    "hint": {
+      "ja": "cases b で false と true の 2 つのゴールを作り、rfl で処理する。",
+      "en": "Use cases b to obtain goals for false and true, then finish each with rfl."
+    },
+    "explanation": {
+      "ja": "Bool は 2 つのコンストラクタだけを持つので、両方を処理すれば全称命題の証明になる。",
+      "en": "Bool has exactly two constructors; treating both proves the universally quantified claim."
+    },
+    "exercise": "import Std\n\nnamespace Knock037\n\ntheorem doubleNot (b : Bool) : Bool.not (Bool.not b) = b := by\n  sorry\n\nend Knock037\n",
+    "solution": "import Std\n\nnamespace Knock037\n\ntheorem doubleNot (b : Bool) : Bool.not (Bool.not b) = b := by\n  cases b <;> rfl\n\nend Knock037\n"
+  },
+  {
+    "id": 38,
+    "chapter": 4,
+    "title": {
+      "ja": "条件を場合分けする",
+      "en": "Split on a condition"
+    },
+    "description": {
+      "ja": "任意の自然数 n について、n = 0 または n ≠ 0 が成立することを証明せよ。",
+      "en": "Prove that any natural number n is either zero or nonzero."
+    },
+    "hint": {
+      "ja": "by_cases h : n = 0 で成立・不成立を分け、Or.inl / Or.inr を使う。",
+      "en": "Split on n = 0 with by_cases, then use Or.inl or Or.inr."
+    },
+    "explanation": {
+      "ja": "by_cases は命題の成立・不成立を仮定してそれぞれのゴールを作る。Nat の等式は判定可能である。",
+      "en": "by_cases creates goals assuming a proposition holds or does not hold. Equality of natural numbers is decidable."
+    },
+    "exercise": "import Std\n\nnamespace Knock038\n\ntheorem zeroOrNot (n : Nat) : n = 0 ∨ n ≠ 0 := by\n  sorry\n\nend Knock038\n",
+    "solution": "import Std\n\nnamespace Knock038\n\ntheorem zeroOrNot (n : Nat) : n = 0 ∨ n ≠ 0 := by\n  by_cases h : n = 0\n  · exact Or.inl h\n  · exact Or.inr h\n\nend Knock038\n"
+  },
+  {
+    "id": 39,
+    "chapter": 4,
+    "title": {
+      "ja": "自然数の不等式を自動証明する",
+      "en": "Automate a natural-number inequality"
+    },
+    "description": {
+      "ja": "任意の自然数 a,b について a ≤ a+b を証明せよ。",
+      "en": "Prove a ≤ a+b for every pair of natural numbers a and b."
+    },
+    "hint": {
+      "ja": "omega は自然数や整数の線形算術を扱える。",
+      "en": "omega handles linear arithmetic on natural numbers and integers."
+    },
+    "explanation": {
+      "ja": "omega は線形算術に適した決定手続きであり、この不等式の証明を構築できる。",
+      "en": "omega is a decision procedure for linear arithmetic and can construct a proof of this inequality."
+    },
+    "exercise": "import Std\n\nnamespace Knock039\n\ntheorem addMonotone (a b : Nat) : a ≤ a + b := by\n  sorry\n\nend Knock039\n",
+    "solution": "import Std\n\nnamespace Knock039\n\ntheorem addMonotone (a b : Nat) : a ≤ a + b := by\n  omega\n\nend Knock039\n"
+  },
+  {
+    "id": 40,
+    "chapter": 4,
+    "title": {
+      "ja": "多項式の等式を証明する",
+      "en": "Prove a polynomial identity"
+    },
+    "description": {
+      "ja": "任意の整数 a,b について (a+b)^2 = a^2+2ab+b^2 を証明せよ。",
+      "en": "Prove (a+b)^2 = a^2+2ab+b^2 for arbitrary integers a and b."
+    },
+    "hint": {
+      "ja": "Mathlib の ring タクティクを使う。",
+      "en": "Use Mathlib’s ring tactic."
+    },
+    "explanation": {
+      "ja": "ring は可換半環や可換環の多項式を正規化して等式を証明する。すべての数学的な式に適用できるわけではない。",
+      "en": "ring normalizes polynomials in commutative semirings or rings and proves their equality. It is not a solver for arbitrary mathematical expressions."
+    },
+    "exercise": "import Mathlib.Tactic.Ring\n\nnamespace Knock040\n\ntheorem squareSum (a b : Int) : (a + b)^2 = a^2 + 2*a*b + b^2 := by\n  sorry\n\nend Knock040\n",
+    "solution": "import Mathlib.Tactic.Ring\n\nnamespace Knock040\n\ntheorem squareSum (a b : Int) : (a + b)^2 = a^2 + 2*a*b + b^2 := by\n  ring\n\nend Knock040\n"
+  },
+  {
+    "id": 41,
+    "chapter": 5,
+    "title": {
+      "ja": "全称命題を証明する",
+      "en": "Prove a universally quantified proposition"
+    },
+    "description": {
+      "ja": "すべての自然数 n について n + 0 = n であることを証明せよ。",
+      "en": "Prove n + 0 = n for every natural number n."
+    },
+    "hint": {
+      "ja": "intro n で任意の n を導入し、Nat.add_zero を適用する。",
+      "en": "Use intro n to introduce arbitrary n and apply Nat.add_zero."
+    },
+    "explanation": {
+      "ja": "∀ は任意の値に対する命題を表す。特定の値を一つ試すのではなく、任意の n について議論する。",
+      "en": "∀ expresses a proposition over every value. Instead of testing a single value, prove the claim for an arbitrary n."
+    },
+    "exercise": "import Std\n\nnamespace Knock041\n\ntheorem allAddZero : ∀ n : Nat, n + 0 = n := by\n  sorry\n\nend Knock041\n",
+    "solution": "import Std\n\nnamespace Knock041\n\ntheorem allAddZero : ∀ n : Nat, n + 0 = n := by\n  intro n\n  exact Nat.add_zero n\n\nend Knock041\n"
+  },
+  {
+    "id": 42,
+    "chapter": 5,
+    "title": {
+      "ja": "全称命題を特定の値に適用する",
+      "en": "Instantiate a universal proposition"
+    },
+    "description": {
+      "ja": "h : ∀ n : Nat, P n が与えられたとき、P 42 を証明せよ。",
+      "en": "Given h : ∀ n : Nat, P n, prove P 42."
+    },
+    "hint": {
+      "ja": "h は任意の Nat を受け取り、対応する証明を返す関数と考えられる。",
+      "en": "Think of h as a function accepting any Nat and returning a proof of P at that argument."
+    },
+    "explanation": {
+      "ja": "全称命題を具体的な値に適用して、その値に関する性質を得る。",
+      "en": "Apply a universal proposition to a particular value to obtain the property at that value."
+    },
+    "exercise": "import Std\n\nnamespace Knock042\n\ntheorem specialize (P : Nat → Prop) (h : ∀ n : Nat, P n) : P 42 := by\n  sorry\n\nend Knock042\n",
+    "solution": "import Std\n\nnamespace Knock042\n\ntheorem specialize (P : Nat → Prop) (h : ∀ n : Nat, P n) : P 42 := by\n  exact h 42\n\nend Knock042\n"
+  },
+  {
+    "id": 43,
+    "chapter": 5,
+    "title": {
+      "ja": "存在命題を証明する",
+      "en": "Prove an existential proposition"
+    },
+    "description": {
+      "ja": "n+3=7 を満たす自然数 n が存在することを証明せよ。",
+      "en": "Prove that there exists a natural number n satisfying n+3=7."
+    },
+    "hint": {
+      "ja": "証人として 4 を選び、⟨4, rfl⟩ で存在証明を作る。",
+      "en": "Choose 4 as a witness and construct the proof with ⟨4, rfl⟩."
+    },
+    "explanation": {
+      "ja": "∃ の証明には条件を満たす具体的な値（証人）と、その条件の証明が必要である。",
+      "en": "A proof of ∃ needs a witness and a proof that the witness satisfies the condition."
+    },
+    "exercise": "import Std\n\nnamespace Knock043\n\ntheorem existsAddThree : ∃ n : Nat, n + 3 = 7 := by\n  sorry\n\nend Knock043\n",
+    "solution": "import Std\n\nnamespace Knock043\n\ntheorem existsAddThree : ∃ n : Nat, n + 3 = 7 := by\n  exact ⟨4, rfl⟩\n\nend Knock043\n"
+  },
+  {
+    "id": 44,
+    "chapter": 5,
+    "title": {
+      "ja": "存在命題から値を取り出す",
+      "en": "Extract an existential witness"
+    },
+    "description": {
+      "ja": "ある n が 3 に等しいという仮定から、2 より大きい自然数が存在することを証明せよ。",
+      "en": "Given that some natural number n equals 3, prove that some natural number is greater than 2."
+    },
+    "hint": {
+      "ja": "obtain ⟨n, hn⟩ := h で証人と証明を得て、同じ n を新たな証人に使う。",
+      "en": "Use obtain ⟨n, hn⟩ := h to get the witness and its proof, then reuse n as the new witness."
+    },
+    "explanation": {
+      "ja": "存在命題を分解して、値とその性質の両方を証明内で利用できる。",
+      "en": "Eliminate an existential proposition to use both its witness and its property within the proof."
+    },
+    "exercise": "import Std\n\nnamespace Knock044\n\ntheorem existsLarger (h : ∃ n : Nat, n = 3) : ∃ n : Nat, n > 2 := by\n  sorry\n\nend Knock044\n",
+    "solution": "import Std\n\nnamespace Knock044\n\ntheorem existsLarger (h : ∃ n : Nat, n = 3) : ∃ n : Nat, n > 2 := by\n  obtain ⟨n, hn⟩ := h\n  refine ⟨n, ?_⟩\n  rw [hn]\n  decide\n\nend Knock044\n"
+  },
+  {
+    "id": 45,
+    "chapter": 5,
+    "title": {
+      "ja": "反例で命題を否定する",
+      "en": "Disprove a claim with a counterexample"
+    },
+    "description": {
+      "ja": "「すべての自然数 n は 3 より小さい」という命題を否定せよ。",
+      "en": "Disprove the claim that every natural number n is less than 3."
+    },
+    "hint": {
+      "ja": "全称命題を仮定して n=4 を代入すると矛盾する。",
+      "en": "Assume the universal claim, instantiate it at n=4, and derive a contradiction."
+    },
+    "explanation": {
+      "ja": "全称命題を否定するには一つの反例で十分である。4 < 3 が成立しないことは decide で確認できる。",
+      "en": "One counterexample suffices to refute a universal claim. decide can verify that 4 < 3 does not hold."
+    },
+    "exercise": "import Std\n\nnamespace Knock045\n\ntheorem counterexample : ¬(∀ n : Nat, n < 3) := by\n  sorry\n\nend Knock045\n",
+    "solution": "import Std\n\nnamespace Knock045\n\ntheorem counterexample : ¬(∀ n : Nat, n < 3) := by\n  intro h\n  exact (by decide : ¬(4 < 3)) (h 4)\n\nend Knock045\n"
+  },
+  {
+    "id": 46,
+    "chapter": 5,
+    "title": {
+      "ja": "集合の包含関係を証明する",
+      "en": "Prove a subset relation"
+    },
+    "description": {
+      "ja": "A ⊆ B なら A ∩ C ⊆ B ∩ C となることを証明せよ。",
+      "en": "Prove that A ⊆ B implies A ∩ C ⊆ B ∩ C."
+    },
+    "hint": {
+      "ja": "A ∩ C の任意の要素 x を取る。A の所属を h で B の所属に変換し、C の所属は維持する。",
+      "en": "Take an arbitrary x in A ∩ C. Use h to turn its A-membership into B-membership, retaining its C-membership."
+    },
+    "explanation": {
+      "ja": "集合の包含とは、左の集合に属する任意の要素が右の集合にも属することを意味する。",
+      "en": "Subset inclusion means every element of the left set also belongs to the right set."
+    },
+    "exercise": "import Mathlib.Data.Set.Basic\n\nnamespace Knock046\n\ntheorem subsetInter {α : Type} (A B C : Set α) (h : A ⊆ B) : A ∩ C ⊆ B ∩ C := by\n  sorry\n\nend Knock046\n",
+    "solution": "import Mathlib.Data.Set.Basic\n\nnamespace Knock046\n\ntheorem subsetInter {α : Type} (A B C : Set α) (h : A ⊆ B) : A ∩ C ⊆ B ∩ C := by\n  intro x hx\n  exact ⟨h hx.1, hx.2⟩\n\nend Knock046\n"
+  },
+  {
+    "id": 47,
+    "chapter": 5,
+    "title": {
+      "ja": "和集合の交換法則",
+      "en": "Commute set union"
+    },
+    "description": {
+      "ja": "任意の集合 A, B について A ∪ B = B ∪ A を証明せよ。",
+      "en": "Prove A ∪ B = B ∪ A for arbitrary sets A and B."
+    },
+    "hint": {
+      "ja": "ext x で各要素の所属が同値であることに帰着させ、論理和の交換法則を使う。",
+      "en": "Use ext x to reduce set equality to membership equivalence, then use commutativity of disjunction."
+    },
+    "explanation": {
+      "ja": "集合の外延性により、すべての要素について所属条件が同値であれば二つの集合は等しい。",
+      "en": "By set extensionality, sets are equal if their membership conditions are equivalent for every element."
+    },
+    "exercise": "import Mathlib.Data.Set.Basic\n\nnamespace Knock047\n\ntheorem unionSwap {α : Type} (A B : Set α) : A ∪ B = B ∪ A := by\n  sorry\n\nend Knock047\n",
+    "solution": "import Mathlib.Data.Set.Basic\n\nnamespace Knock047\n\ntheorem unionSwap {α : Type} (A B : Set α) : A ∪ B = B ∪ A := by\n  ext x\n  change (x ∈ A ∨ x ∈ B) ↔ (x ∈ B ∨ x ∈ A)\n  exact or_comm\n\nend Knock047\n"
+  },
+  {
+    "id": 48,
+    "chapter": 5,
+    "title": {
+      "ja": "積集合の結合法則",
+      "en": "Associate set intersection"
+    },
+    "description": {
+      "ja": "任意の集合 A, B, C について (A ∩ B) ∩ C = A ∩ (B ∩ C) を証明せよ。",
+      "en": "Prove (A ∩ B) ∩ C = A ∩ (B ∩ C) for arbitrary sets."
+    },
+    "hint": {
+      "ja": "ext x と change で論理積の結合法則に帰着できる。",
+      "en": "Use ext x and change to reduce the goal to associativity of conjunction."
+    },
+    "explanation": {
+      "ja": "積集合への所属は両方への所属である。論理積の既存の結合法則を集合の証明に再利用する。",
+      "en": "Membership in an intersection means membership in both component sets. Reuse the existing associativity theorem for conjunction."
+    },
+    "exercise": "import Mathlib.Data.Set.Basic\n\nnamespace Knock048\n\ntheorem interAssoc {α : Type} (A B C : Set α) : (A ∩ B) ∩ C = A ∩ (B ∩ C) := by\n  sorry\n\nend Knock048\n",
+    "solution": "import Mathlib.Data.Set.Basic\n\nnamespace Knock048\n\ntheorem interAssoc {α : Type} (A B C : Set α) : (A ∩ B) ∩ C = A ∩ (B ∩ C) := by\n  ext x\n  change ((x ∈ A ∧ x ∈ B) ∧ x ∈ C) ↔ (x ∈ A ∧ (x ∈ B ∧ x ∈ C))\n  exact and_assoc\n\nend Knock048\n"
+  },
+  {
+    "id": 49,
+    "chapter": 5,
+    "title": {
+      "ja": "関係の反射律・対称律・推移律",
+      "en": "Reflexivity, symmetry, and transitivity"
+    },
+    "description": {
+      "ja": "任意の型 α 上の等式関係が反射的・対称的・推移的であることを証明せよ。",
+      "en": "Prove equality on any type α is reflexive, symmetric, and transitive."
+    },
+    "hint": {
+      "ja": "Reflexive、Symmetric、Transitive の定義に従い、rfl、Eq.symm、Eq.trans を使う。",
+      "en": "Follow the definitions of Reflexive, Symmetric, and Transitive, using rfl, Eq.symm, and Eq.trans."
+    },
+    "explanation": {
+      "ja": "ここでは関係の反射性・対称性・推移性を全称命題で直接定義した。これら三つの性質を持つ関係を同値関係と呼ぶ。等式はその一例である。",
+      "en": "Here we define reflexivity, symmetry, and transitivity directly using universal propositions. A relation with these three properties is called an equivalence relation. Equality is one example."
+    },
+    "exercise": "import Std\n\nnamespace Knock049\n\ndef Reflexive {α : Type} (r : α → α → Prop) : Prop := ∀ x, r x x\n\ndef Symmetric {α : Type} (r : α → α → Prop) : Prop := ∀ x y, r x y → r y x\n\ndef Transitive {α : Type} (r : α → α → Prop) : Prop := ∀ x y z, r x y → r y z → r x z\n\ntheorem eqEquivalence {α : Type} : Reflexive (@Eq α) ∧ Symmetric (@Eq α) ∧ Transitive (@Eq α) := by\n  sorry\n\nend Knock049\n",
+    "solution": "import Std\n\nnamespace Knock049\n\ndef Reflexive {α : Type} (r : α → α → Prop) : Prop := ∀ x, r x x\n\ndef Symmetric {α : Type} (r : α → α → Prop) : Prop := ∀ x y, r x y → r y x\n\ndef Transitive {α : Type} (r : α → α → Prop) : Prop := ∀ x y z, r x y → r y z → r x z\n\ntheorem eqEquivalence {α : Type} : Reflexive (@Eq α) ∧ Symmetric (@Eq α) ∧ Transitive (@Eq α) := by\n  constructor\n  · intro x\n    rfl\n  · constructor\n    · intro x y h\n      exact Eq.symm h\n    · intro x y z hxy hyz\n      exact Eq.trans hxy hyz\n\nend Knock049\n"
+  },
+  {
+    "id": 50,
+    "chapter": 5,
+    "title": {
+      "ja": "関数の単射性と全射性",
+      "en": "Prove injectivity and surjectivity"
+    },
+    "description": {
+      "ja": "整数を 1 増やす addOne が単射でも全射でもあることを証明せよ。",
+      "en": "Prove that addOne, which adds one to an integer, is both injective and surjective."
+    },
+    "hint": {
+      "ja": "単射は x+1=y+1 ⇒ x=y。全射では任意の y に対して y−1 を証人として選ぶ。",
+      "en": "For injectivity, use x+1=y+1 ⇒ x=y. For surjectivity, use y−1 as the preimage of arbitrary y."
+    },
+    "explanation": {
+      "ja": "Z 全体では 1 を引く逆操作が可能なので単射かつ全射になる。Nat では 0 の逆像がない点が異なる。",
+      "en": "Over all integers, subtraction by one supplies an inverse, so the function is both injective and surjective. Over Nat it would not be surjective, since 0 lacks a preimage."
+    },
+    "exercise": "import Std\n\nnamespace Knock050\n\ndef addOne (x : Int) : Int := x + 1\n\ntheorem injective_addOne : Function.Injective addOne := by\n  sorry\n\ntheorem surjective_addOne : Function.Surjective addOne := by\n  sorry\n\nend Knock050\n",
+    "solution": "import Std\n\nnamespace Knock050\n\ndef addOne (x : Int) : Int := x + 1\n\ntheorem injective_addOne : Function.Injective addOne := by\n  intro x y h\n  unfold addOne at h\n  omega\n\ntheorem surjective_addOne : Function.Surjective addOne := by\n  intro y\n  refine ⟨y - 1, ?_⟩\n  unfold addOne\n  omega\n\nend Knock050\n"
+  }
+]

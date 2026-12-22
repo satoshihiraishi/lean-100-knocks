@@ -1,0 +1,35 @@
+---
+import { base, pad } from '../../scripts/course.mjs';
+interface Props {
+  locale: 'en' | 'ja';
+  items: { id: number; title: string }[];
+}
+const { locale, items } = Astro.props;
+const ja = locale === 'ja';
+---
+<div class="challenge-list">
+  {items.map((item) => (
+    <a class="challenge-row" href={`${base}/${locale}/chapter-${pad(Math.ceil(item.id/10))}/${pad(item.id,3)}/`}
+      data-challenge-id={item.id}
+      data-completed="false"
+      data-done-label={ja ? '完了' : 'Complete'}
+      data-todo-label={ja ? '未完了' : 'Incomplete'}>
+      <span class="status-mark" aria-hidden="true">○</span>
+      <span class="number">{pad(item.id,3)}</span>
+      <span>
+        {item.title}
+        <span class="visually-hidden" data-status>{ja ? '未完了' : 'Incomplete'}</span>
+      </span>
+    </a>
+  ))}
+</div>
+<script>
+  import '../scripts/progress';
+</script>
+<style>
+  .visually-hidden {
+    border: 0; clip: rect(0 0 0 0); clip-path: inset(50%);
+    height: 1px; margin: -1px; overflow: hidden;
+    padding: 0; position: absolute; white-space: nowrap; width: 1px;
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+interface Props {
+  locale: 'en' | 'ja';
+  from?: number;
+  to?: number;
+  id?: number;
+  compact?: boolean;
+}
+const { locale, from = 1, to = 100, id, compact = false } = Astro.props;
+const ja = locale === 'ja';
+const rangeLabel = from === 1 && to === 100 ? (ja ? '全体の進捗' : 'Course progress') : (ja ? 'この章の進捗' : 'Chapter progress');
+---
+{compact ? (
+  <span data-knock-progress data-from={from} data-to={to} class="chapter-progress">
+    <span data-count>0 / {to-from+1}</span> {ja ? '完了' : 'completed'}
+  </span>
+) : (
+  <div class="knock-progress-card" data-knock-progress data-from={from} data-to={to}>
+    <div class="progress-label"><span>{rangeLabel}</span><span data-count aria-live="polite">0 / {to-from+1}</span></div>
+    <progress max={to-from+1} value={0} aria-label={rangeLabel}></progress>
+    {id && (
+      <button class="knock-complete-button" type="button"
+        data-complete-id={id}
+        data-incomplete-label={ja ? '完了として記録' : 'Mark as complete'}
+        data-completed-label={ja ? '✓ 完了済み（取り消す）' : '✓ Complete (undo)'}
+        aria-pressed="false">{ja ? '完了として記録' : 'Mark as complete'}</button>
+    )}
+    <p class="progress-help">{ja ? '進捗はこのブラウザに保存されます。Leanによる証明検証とは独立した自己記録です。' : 'Progress is saved in this browser and reflects your self-reported completion, not Lean verification.'}</p>
+  </div>
+)}
+<script>
+  import '../scripts/progress';
+</script>

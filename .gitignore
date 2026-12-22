@@ -1,0 +1,14 @@
+# Lean and Lake
+.lake/
+*.olean
+*.ilean
+# Website build artifacts
+website/node_modules/
+website/dist/
+website/.astro/
+website/src/content/docs/en/
+website/src/content/docs/ja/
+# Local logs and caches
+__pycache__/
+.DS_Store
+*.log

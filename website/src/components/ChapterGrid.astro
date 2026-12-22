@@ -1,0 +1,19 @@
+---
+import { chapters, pad, base, levelLabel } from '../../scripts/course.mjs';
+import Progress from './Progress.astro';
+interface Props { locale: 'en' | 'ja' }
+const { locale } = Astro.props;
+---
+<div class="course-grid">
+  {chapters.map((chapter, i) => (
+    <a class="course-card" href={`${base}/${locale}/chapter-${pad(i+1)}/`}>
+      <div class="chapter-header">
+        <span>{locale === 'ja' ? '第' + pad(i+1) + '章' : 'Chapter ' + pad(i+1)}</span>
+        <span>{levelLabel[locale][chapter.level]}</span>
+      </div>
+      <div class="chapter-title">{chapter[locale]}</div>
+      <div class="chapter-description">{chapter.detail[locale]}</div>
+      <Progress locale={locale} compact from={i*10+1} to={(i+1)*10} />
+    </a>
+  ))}
+</div>

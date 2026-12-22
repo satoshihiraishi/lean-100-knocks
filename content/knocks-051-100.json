@@ -1,0 +1,1102 @@
+[
+  {
+    "id": 51,
+    "chapter": 6,
+    "title": {
+      "ja": "0と自然数の加算",
+      "en": "Adding zero on the left"
+    },
+    "description": {
+      "ja": "右引数で再帰する加算addRを使い、任意のnに対してaddR 0 n = nを帰納法で証明してください。",
+      "en": "Using the recursively defined addition addR, prove addR 0 n = n for every natural number n by induction."
+    },
+    "hint": {
+      "ja": "induction nで0と後者の場合に分割し、後者では定義と帰納法の仮定を使います。",
+      "en": "Induct on n. In the successor case, unfold addR and use the induction hypothesis."
+    },
+    "explanation": {
+      "ja": "0の場合はrflです。後者の場合はsimpにaddRと帰納法の仮定を渡すと計算できます。",
+      "en": "The base case is reflexivity. In the successor case, simp unfolds addR and rewrites with the induction hypothesis."
+    },
+    "exercise": "import Std\n\nnamespace Knock051\n\ndef addR (a : Nat) : Nat → Nat\n  | 0 => a\n  | n + 1 => Nat.succ (addR a n)\n\ntheorem zero_addR (n : Nat) : addR 0 n = n := by\n  sorry -- TODO\n\nend Knock051\n",
+    "solution": "import Std\n\nnamespace Knock051\n\ndef addR (a : Nat) : Nat → Nat\n  | 0 => a\n  | n + 1 => Nat.succ (addR a n)\n\ntheorem zero_addR (n : Nat) : addR 0 n = n := by\n  induction n with\n  | zero => rfl\n  | succ n ih => simp [addR, ih]\n\nend Knock051\n"
+  },
+  {
+    "id": 52,
+    "chapter": 6,
+    "title": {
+      "ja": "加算の交換法則",
+      "en": "Commutativity of addition"
+    },
+    "description": {
+      "ja": "任意の自然数a、bについてa+b=b+aであることを、bについての帰納法で証明してください。",
+      "en": "Prove a + b = b + a for all natural numbers a and b by induction on b."
+    },
+    "hint": {
+      "ja": "Nat.add_succとNat.succ_addは後者の加算を展開する補題です。",
+      "en": "Nat.add_succ and Nat.succ_add expose addition involving a successor."
+    },
+    "explanation": {
+      "ja": "0のケースはsimpで閉じます。後者に対して両辺の加算を展開すると帰納法の仮定を適用できます。",
+      "en": "The zero case simplifies; expanding both additions in the successor case exposes the inductive equality."
+    },
+    "exercise": "import Std\n\nnamespace Knock052\n\ntheorem add_comm_induction (a b : Nat) : a + b = b + a := by\n  sorry -- TODO\n\nend Knock052\n",
+    "solution": "import Std\n\nnamespace Knock052\n\ntheorem add_comm_induction (a b : Nat) : a + b = b + a := by\n  induction b with\n  | zero => simp\n  | succ b ih => simp only [Nat.add_succ, Nat.succ_add, ih]\n\nend Knock052\n"
+  },
+  {
+    "id": 53,
+    "chapter": 6,
+    "title": {
+      "ja": "加算の結合法則",
+      "en": "Associativity of addition"
+    },
+    "description": {
+      "ja": "自然数の加算で、括弧の付け方によって結果が変わらないことを帰納法で証明してください。",
+      "en": "Use induction to prove that regrouping three natural numbers does not change their sum."
+    },
+    "hint": {
+      "ja": "cについて帰納法を行い、Nat.add_succで後者の加算を展開します。",
+      "en": "Induct on c, expanding addition on a successor with Nat.add_succ."
+    },
+    "explanation": {
+      "ja": "帰納法の仮定は括弧内に現れる加算の等式です。simpがその等式を利用して両辺を一致させます。",
+      "en": "The hypothesis is an equality between regrouped sums. Simplification uses it to make the two sides identical."
+    },
+    "exercise": "import Std\n\nnamespace Knock053\n\ntheorem add_assoc_induction (a b c : Nat) :\n    (a + b) + c = a + (b + c) := by\n  sorry -- TODO\n\nend Knock053\n",
+    "solution": "import Std\n\nnamespace Knock053\n\ntheorem add_assoc_induction (a b c : Nat) :\n    (a + b) + c = a + (b + c) := by\n  induction c with\n  | zero => simp\n  | succ c ih => simp only [Nat.add_succ, ih]\n\nend Knock053\n"
+  },
+  {
+    "id": 54,
+    "chapter": 6,
+    "title": {
+      "ja": "自然数の合計公式",
+      "en": "The triangular-number identity"
+    },
+    "description": {
+      "ja": "1からnまでの合計をsumToと定義し、2 * sumTo n = n * (n+1)を証明してください。自然数の除算は使わないでください。",
+      "en": "Prove 2 * sumTo n = n * (n + 1) for the recursive sum from 1 through n, avoiding natural-number division."
+    },
+    "hint": {
+      "ja": "inductionで再帰式を展開して帰納法の仮定で書き換え、Nat.mul_addとNat.add_mulで展開した式をomegaで整理します。",
+      "en": "Induct, rewrite with the hypothesis, distribute using Nat.mul_add and Nat.add_mul, then finish with omega."
+    },
+    "explanation": {
+      "ja": "帰納ステップは合計にn+1を足します。両辺を2倍した式なら自然数上の多項式演算だけで証明できます。",
+      "en": "The inductive step adds n + 1. Doubling the sum lets the proof use only polynomial arithmetic over natural numbers."
+    },
+    "exercise": "import Std\n\nnamespace Knock054\n\ndef sumTo : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumTo n + (n + 1)\n\ntheorem sum_formula (n : Nat) :\n    2 * sumTo n = n * (n + 1) := by\n  sorry -- TODO\n\nend Knock054\n",
+    "solution": "import Std\n\nnamespace Knock054\n\ndef sumTo : Nat → Nat\n  | 0 => 0\n  | n + 1 => sumTo n + (n + 1)\n\ntheorem sum_formula (n : Nat) :\n    2 * sumTo n = n * (n + 1) := by\n  induction n with\n  | zero => rfl\n  | succ n ih =>\n    calc\n      2 * sumTo (n + 1) = 2 * sumTo n + 2 * (n + 1) := by\n        rw [sumTo, Nat.mul_add]\n      _ = (n + 1) * (n + 1 + 1) := by\n        rw [ih]\n        simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.one_mul]\n        omega\n\nend Knock054\n"
+  },
+  {
+    "id": 55,
+    "chapter": 6,
+    "title": {
+      "ja": "結合後のリストの長さ",
+      "en": "Length of appended lists"
+    },
+    "description": {
+      "ja": "リストxsとysを結合した結果の長さが、それぞれの長さの和になることを証明してください。",
+      "en": "Prove that appending xs and ys produces a list whose length equals the sum of their lengths."
+    },
+    "hint": {
+      "ja": "xsに対してinductionします。consの場合は長さを1増やします。",
+      "en": "Induct on xs. A cons cell contributes one element to the length."
+    },
+    "explanation": {
+      "ja": "空リストでは右側だけが残ります。consの場合には帰納法の仮定で残りのリストの長さを置き換えます。",
+      "en": "The base case leaves only ys. The cons case substitutes the inductive length equality for the tail."
+    },
+    "exercise": "import Std\n\nnamespace Knock055\n\ntheorem append_length (xs ys : List Nat) :\n    (xs ++ ys).length = xs.length + ys.length := by\n  sorry -- TODO\n\nend Knock055\n",
+    "solution": "import Std\n\nnamespace Knock055\n\ntheorem append_length (xs ys : List Nat) :\n    (xs ++ ys).length = xs.length + ys.length := by\n  induction xs with\n  | nil => simp\n  | cons x xs ih => simp [ih, Nat.add_assoc, Nat.add_comm]\n\nend Knock055\n"
+  },
+  {
+    "id": 56,
+    "chapter": 6,
+    "title": {
+      "ja": "逆順でも長さは変わらない",
+      "en": "Reversal preserves length"
+    },
+    "description": {
+      "ja": "再帰的に実装したrevによるリストの逆順化で、要素数が変わらないことを証明してください。",
+      "en": "Prove that the recursive reversal rev preserves list length."
+    },
+    "hint": {
+      "ja": "定義を展開したとき、末尾への1要素の追加の長さを計算します。",
+      "en": "Unfold the definition and calculate the length obtained by appending one element."
+    },
+    "explanation": {
+      "ja": "逆順化は先頭を末尾に移すだけです。末尾部分の帰納法の仮定を利用すると長さが一致します。",
+      "en": "Reversal moves the head to the end. The induction hypothesis for the tail then establishes equal lengths."
+    },
+    "exercise": "import Std\n\nnamespace Knock056\n\ndef rev : List Nat → List Nat\n  | [] => []\n  | x :: xs => rev xs ++ [x]\n\ntheorem rev_length (xs : List Nat) :\n    (rev xs).length = xs.length := by\n  sorry -- TODO\n\nend Knock056\n",
+    "solution": "import Std\n\nnamespace Knock056\n\ndef rev : List Nat → List Nat\n  | [] => []\n  | x :: xs => rev xs ++ [x]\n\ntheorem rev_length (xs : List Nat) :\n    (rev xs).length = xs.length := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih => simp [rev, ih]\n\nend Knock056\n"
+  },
+  {
+    "id": 57,
+    "chapter": 6,
+    "title": {
+      "ja": "mapによる長さの保存",
+      "en": "Map preserves length"
+    },
+    "description": {
+      "ja": "任意の型のリストxsと関数fについてmapの前後で長さが変わらないことを帰納法で証明してください。",
+      "en": "Prove by induction that map preserves the length of any list for any mapping function."
+    },
+    "hint": {
+      "ja": "型を変える関数fでも、mapは各要素をちょうど1つの要素に置き換えます。",
+      "en": "Even when f changes the element type, map replaces each input with exactly one output."
+    },
+    "explanation": {
+      "ja": "空リストの長さは0で、consに対して出力の長さは再帰結果より1増えます。",
+      "en": "The empty list has length zero; the mapped cons increases the recursively mapped length by one."
+    },
+    "exercise": "import Std\n\nnamespace Knock057\n\ntheorem map_preserves_length {α β : Type} (f : α → β) (xs : List α) :\n    (xs.map f).length = xs.length := by\n  sorry -- TODO\n\nend Knock057\n",
+    "solution": "import Std\n\nnamespace Knock057\n\ntheorem map_preserves_length {α β : Type} (f : α → β) (xs : List α) :\n    (xs.map f).length = xs.length := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih => simp [ih]\n\nend Knock057\n"
+  },
+  {
+    "id": 58,
+    "chapter": 6,
+    "title": {
+      "ja": "すべての2nは偶数",
+      "en": "Twice any natural is even"
+    },
+    "description": {
+      "ja": "すべての自然数nについて、2*nがある自然数kの和k+kであることを証明してください。",
+      "en": "For every natural number n, prove that 2*n equals k+k for some natural number k."
+    },
+    "hint": {
+      "ja": "存在命題の証人としてnを使います。残る等式はomegaで示せます。",
+      "en": "Use n as the existential witness. omega can discharge the remaining equality."
+    },
+    "explanation": {
+      "ja": "偶数とはここでは同じ自然数を2回足した数です。証人を与えることで存在を構成的に示します。",
+      "en": "Evenness is represented by a sum of two copies of the same natural. Giving a witness establishes existence constructively."
+    },
+    "exercise": "import Std\n\nnamespace Knock058\n\ntheorem twice_is_even (n : Nat) : ∃ k : Nat, 2 * n = k + k := by\n  sorry -- TODO\n\nend Knock058\n",
+    "solution": "import Std\n\nnamespace Knock058\n\ntheorem twice_is_even (n : Nat) : ∃ k : Nat, 2 * n = k + k := by\n  exact ⟨n, by omega⟩\n\nend Knock058\n"
+  },
+  {
+    "id": 59,
+    "chapter": 6,
+    "title": {
+      "ja": "二分木の構造的帰納法",
+      "en": "Structural induction on binary trees"
+    },
+    "description": {
+      "ja": "すべての内部ノードが2つの子を持つ二分木で、葉の個数が内部ノードの個数+1であることを証明してください。",
+      "en": "In a full binary tree, prove that the number of leaves equals the number of internal nodes plus one."
+    },
+    "hint": {
+      "ja": "Treeをinductionすると左右の部分木それぞれに帰納法の仮定が得られます。",
+      "en": "Induction on Tree gives a hypothesis for each of its two subtrees."
+    },
+    "explanation": {
+      "ja": "葉は内部ノード0、葉1です。分岐では左右の葉と内部ノードを合算し、分岐自身を内部ノード1として数えます。",
+      "en": "A leaf has zero internal nodes and one leaf. A branch combines both subtrees and contributes one additional internal node."
+    },
+    "exercise": "import Std\n\nnamespace Knock059\n\ninductive Tree where\n  | leaf\n  | branch (left right : Tree)\n\ndef leaves : Tree → Nat\n  | .leaf => 1\n  | .branch l r => leaves l + leaves r\n\ndef branches : Tree → Nat\n  | .leaf => 0\n  | .branch l r => branches l + branches r + 1\n\ntheorem leaf_count (t : Tree) : leaves t = branches t + 1 := by\n  sorry -- TODO\n\nend Knock059\n",
+    "solution": "import Std\n\nnamespace Knock059\n\ninductive Tree where\n  | leaf\n  | branch (left right : Tree)\n\ndef leaves : Tree → Nat\n  | .leaf => 1\n  | .branch l r => leaves l + leaves r\n\ndef branches : Tree → Nat\n  | .leaf => 0\n  | .branch l r => branches l + branches r + 1\n\ntheorem leaf_count (t : Tree) : leaves t = branches t + 1 := by\n  induction t with\n  | leaf => rfl\n  | branch l r ihL ihR => simp [leaves, branches, ihL, ihR] <;> omega\n\nend Knock059\n"
+  },
+  {
+    "id": 60,
+    "chapter": 6,
+    "title": {
+      "ja": "再帰の停止性",
+      "en": "Termination of recursion"
+    },
+    "description": {
+      "ja": "自然数nから1ずつ引く再帰関数countDownの停止性を、再帰呼び出し時にnが厳密に減少することを示して証明してください。",
+      "en": "Prove termination of countDown, which recursively subtracts one, by showing that n strictly decreases on the recursive branch."
+    },
+    "hint": {
+      "ja": "termination_by nを指定しているので、decreasing_byではn≠0からn-1<nを示します。",
+      "en": "The termination measure is n; decreasing_by must show n-1<n under n ≠ 0."
+    },
+    "explanation": {
+      "ja": "Leanは停止を自動的に仮定しません。自然数の測度が再帰のたびに真に小さくなることを証明することで全域関数として定義できます。",
+      "en": "Lean does not assume that recursion terminates. A strictly decreasing natural-number measure justifies a total function."
+    },
+    "exercise": "import Std\n\nnamespace Knock060\n\ndef countDown (n : Nat) : Nat :=\n  if n = 0 then 0 else countDown (n - 1) + 1\ntermination_by n\ndecreasing_by\n  sorry -- TODO\n\nend Knock060\n",
+    "solution": "import Std\n\nnamespace Knock060\n\ndef countDown (n : Nat) : Nat :=\n  if n = 0 then 0 else countDown (n - 1) + 1\ntermination_by n\ndecreasing_by\n  omega\n\nend Knock060\n"
+  },
+  {
+    "id": 61,
+    "chapter": 7,
+    "title": {
+      "ja": "曜日を表す帰納型",
+      "en": "An inductive day type"
+    },
+    "description": {
+      "ja": "7つの曜日から始まる型Dayで、翌日を返す関数nextを定義してください。日曜日の翌日は月曜日です。",
+      "en": "Define next for the seven-day inductive type Day, wrapping Sunday back to Monday."
+    },
+    "hint": {
+      "ja": "match d withで7つのコンストラクタをすべて扱います。",
+      "en": "Match on d and handle each of the seven constructors."
+    },
+    "explanation": {
+      "ja": "帰納型にすると存在しない曜日を渡せません。パターンが不足するとLeanが検査します。",
+      "en": "An inductive type rules out nonexistent days, and Lean checks match completeness."
+    },
+    "exercise": "import Std\n\nnamespace Knock061\n\ninductive Day where\n  | mon | tue | wed | thu | fri | sat | sun\n  deriving Repr\n\ndef next (d : Day) : Day := by\n  sorry -- TODO\n\n-- TODO: Uncomment after implementing: #eval next .sun\n\nend Knock061\n",
+    "solution": "import Std\n\nnamespace Knock061\n\ninductive Day where\n  | mon | tue | wed | thu | fri | sat | sun\n  deriving Repr\n\ndef next (d : Day) : Day := by\n  exact match d with\n    | .mon => .tue\n    | .tue => .wed\n    | .wed => .thu\n    | .thu => .fri\n    | .fri => .sat\n    | .sat => .sun\n    | .sun => .mon\n\n#eval next .sun\n\nend Knock061\n"
+  },
+  {
+    "id": 62,
+    "chapter": 7,
+    "title": {
+      "ja": "構造体でユーザーを表現",
+      "en": "User records"
+    },
+    "description": {
+      "ja": "User構造体に対して名前を保持し、activeをfalseに変更するdeactivateを実装してください。",
+      "en": "Implement deactivate on User, preserving the name while setting active to false."
+    },
+    "hint": {
+      "ja": "レコード更新構文 { u with active := false } が使えます。",
+      "en": "Use record update syntax { u with active := false }."
+    },
+    "explanation": {
+      "ja": "構造体の更新では指定しないフィールドがそのまま残ります。ユーザーの名前を誤って更新しない実装です。",
+      "en": "Record update preserves unspecified fields, so the user's name is not inadvertently changed."
+    },
+    "exercise": "import Std\n\nnamespace Knock062\n\nstructure User where\n  name : String\n  active : Bool\n  deriving Repr\n\ndef deactivate (u : User) : User := by\n  sorry -- TODO\n\n-- TODO: Uncomment after implementing: #eval deactivate ⟨\"Alice\", true⟩\n\nend Knock062\n",
+    "solution": "import Std\n\nnamespace Knock062\n\nstructure User where\n  name : String\n  active : Bool\n  deriving Repr\n\ndef deactivate (u : User) : User := by\n  exact { u with active := false }\n\n#eval deactivate ⟨\"Alice\", true⟩\n\nend Knock062\n"
+  },
+  {
+    "id": 63,
+    "chapter": 7,
+    "title": {
+      "ja": "エラーを型で表現する",
+      "en": "Typed errors with Except"
+    },
+    "description": {
+      "ja": "0では.error、正の自然数では.ok nを返すvalidateを実装してください。",
+      "en": "Implement validate, returning .error for zero and .ok n for positive natural numbers."
+    },
+    "hint": {
+      "ja": "if n = 0 then ... else ...でExceptのコンストラクタを返します。",
+      "en": "Return the appropriate Except constructor in each branch of if n = 0."
+    },
+    "explanation": {
+      "ja": "Exceptを使うと失敗が成功値とは異なる型のケースになります。例外を暗黙に無視するのではなく、呼び出し側が両方を扱えます。",
+      "en": "Except models failure as an explicit alternative to the successful value, so callers can handle either outcome."
+    },
+    "exercise": "import Std\n\nnamespace Knock063\n\ndef validate (n : Nat) : Except String Nat := by\n  sorry -- TODO\n\n-- TODO: Uncomment after implementing: #eval validate 0\n-- TODO: Uncomment after implementing: #eval validate 3\n\nend Knock063\n",
+    "solution": "import Std\n\nnamespace Knock063\n\ndef validate (n : Nat) : Except String Nat := by\n  exact if n = 0 then .error \"Value must be positive\" else .ok n\n\n#eval validate 0\n#eval validate 3\n\nend Knock063\n"
+  },
+  {
+    "id": 64,
+    "chapter": 7,
+    "title": {
+      "ja": "正の自然数だけを許す型",
+      "en": "A subtype of positive naturals"
+    },
+    "description": {
+      "ja": "任意の自然数nから、値n+1とその正値性の証明を持つPositiveを生成してください。",
+      "en": "Construct a Positive value containing n+1 and a proof that it is positive."
+    },
+    "hint": {
+      "ja": "部分型は⟨値, 証明⟩で作れます。omegaで正値性を証明できます。",
+      "en": "Construct a subtype using ⟨value, proof⟩ and prove positivity with omega."
+    },
+    "explanation": {
+      "ja": "部分型の値には条件を満たすことの証明が含まれるため、0をPositiveとして構築することはできません。",
+      "en": "A subtype includes evidence that its predicate holds, so zero cannot be constructed as a Positive value."
+    },
+    "exercise": "import Std\n\nnamespace Knock064\n\nabbrev Positive := { n : Nat // 0 < n }\n\ndef toPositive (n : Nat) : Positive := by\n  sorry -- TODO\n\nend Knock064\n",
+    "solution": "import Std\n\nnamespace Knock064\n\nabbrev Positive := { n : Nat // 0 < n }\n\ndef toPositive (n : Nat) : Positive := by\n  exact ⟨n + 1, by omega⟩\n\nend Knock064\n"
+  },
+  {
+    "id": 65,
+    "chapter": 7,
+    "title": {
+      "ja": "範囲外のインデックスを禁止する",
+      "en": "Range-safe indices"
+    },
+    "description": {
+      "ja": "長さn+1の循環バッファにおいて、Fin (n+1)型のインデックスを1つ進めるrotateを実装してください。",
+      "en": "Implement rotate for a Fin (n+1) index in a ring buffer of length n+1."
+    },
+    "hint": {
+      "ja": "剰余で循環させ、Nat.mod_ltで新しいインデックスが範囲内であることを示します。",
+      "en": "Wrap around using remainder and use Nat.mod_lt to show the result is in bounds."
+    },
+    "explanation": {
+      "ja": "Fin型は値が上限より小さいことを保証します。バッファ長はn+1なので剰余の除数は正です。",
+      "en": "Fin guarantees that its value is below the bound. The buffer has positive length n+1, justifying the remainder operation."
+    },
+    "exercise": "import Std\n\nnamespace Knock065\n\ndef rotate (n : Nat) (i : Fin (n + 1)) : Fin (n + 1) := by\n  sorry -- TODO\n\nend Knock065\n",
+    "solution": "import Std\n\nnamespace Knock065\n\ndef rotate (n : Nat) (i : Fin (n + 1)) : Fin (n + 1) := by\n  exact ⟨(i.val + 1) % (n + 1), Nat.mod_lt _ (by omega)⟩\n\nend Knock065\n"
+  },
+  {
+    "id": 66,
+    "chapter": 7,
+    "title": {
+      "ja": "空にならないリスト",
+      "en": "Nonempty lists"
+    },
+    "description": {
+      "ja": "先頭要素headと残りのリストtailを持つNonemptyListについて、asListの長さが正であることを証明してください。",
+      "en": "Prove that converting a NonemptyList, consisting of a head and tail, produces a list with positive length."
+    },
+    "hint": {
+      "ja": "asListを展開するとconsの長さの定義を使えます。",
+      "en": "Unfold asList and simplify the length of a cons cell."
+    },
+    "explanation": {
+      "ja": "headフィールドは必須なので空のリストを表現できません。実行時チェックではなくデータ型で不正な状態を除外します。",
+      "en": "The mandatory head excludes an empty representation. This is enforced by the data type, not by a runtime check."
+    },
+    "exercise": "import Std\n\nnamespace Knock066\n\nstructure NonemptyList (α : Type) where\n  head : α\n  tail : List α\n\ndef asList {α : Type} (xs : NonemptyList α) : List α :=\n  xs.head :: xs.tail\n\ntheorem nonempty_length {α : Type} (xs : NonemptyList α) :\n    0 < (asList xs).length := by\n  sorry -- TODO\n\nend Knock066\n",
+    "solution": "import Std\n\nnamespace Knock066\n\nstructure NonemptyList (α : Type) where\n  head : α\n  tail : List α\n\ndef asList {α : Type} (xs : NonemptyList α) : List α :=\n  xs.head :: xs.tail\n\ntheorem nonempty_length {α : Type} (xs : NonemptyList α) :\n    0 < (asList xs).length := by\n  simp [asList]\n\nend Knock066\n"
+  },
+  {
+    "id": 67,
+    "chapter": 7,
+    "title": {
+      "ja": "長さを型に持つリスト",
+      "en": "Length-indexed lists"
+    },
+    "description": {
+      "ja": "長さnを型に持つSizedListに要素を追加し、長さn+1を型に持つSizedListを返すconsを実装してください。",
+      "en": "Implement cons for SizedList indexed by its length, returning a list indexed by n+1."
+    },
+    "hint": {
+      "ja": "xs.length_eqを使うと、追加後の実際の長さが型の添字と一致することを示せます。",
+      "en": "Use xs.length_eq to show that the actual length after cons matches the new index."
+    },
+    "explanation": {
+      "ja": "依存型により、長さについての条件をAPIの型に記述できます。返り値の長さが違えば型検査を通りません。",
+      "en": "Dependent types put the length condition in the API type: returning a value with the wrong length fails type checking."
+    },
+    "exercise": "import Std\n\nnamespace Knock067\n\nstructure SizedList (α : Type) (n : Nat) where\n  items : List α\n  length_eq : items.length = n\n\ndef cons {α : Type} {n : Nat} (x : α) (xs : SizedList α n) :\n    SizedList α (n + 1) := by\n  sorry -- TODO\n\nend Knock067\n",
+    "solution": "import Std\n\nnamespace Knock067\n\nstructure SizedList (α : Type) (n : Nat) where\n  items : List α\n  length_eq : items.length = n\n\ndef cons {α : Type} {n : Nat} (x : α) (xs : SizedList α n) :\n    SizedList α (n + 1) := by\n  exact ⟨x :: xs.items, by simp [xs.length_eq]⟩\n\nend Knock067\n"
+  },
+  {
+    "id": 68,
+    "chapter": 7,
+    "title": {
+      "ja": "異なる単位を混同しない",
+      "en": "Do not mix measurement units"
+    },
+    "description": {
+      "ja": "メートルと秒を異なる型として定義し、メートル同士の加算関数addMetersを実装してください。",
+      "en": "Model meters and seconds as distinct types, and implement addMeters for two distances."
+    },
+    "hint": {
+      "ja": "Metersのvalueを加算し、Metersとして返します。",
+      "en": "Add the value fields and wrap the result as Meters."
+    },
+    "explanation": {
+      "ja": "同じNatが内部表現でも、MetersとSecondsは別型です。誤って時間を距離の引数に渡すと型検査で拒否されます。",
+      "en": "Although both wrap Nat, Meters and Seconds are distinct types. Passing a duration as a distance is rejected by the type checker."
+    },
+    "exercise": "import Std\n\nnamespace Knock068\n\nstructure Meters where\n  value : Nat\n\nstructure Seconds where\n  value : Nat\n\ndef addMeters (a b : Meters) : Meters := by\n  sorry -- TODO\n\nend Knock068\n",
+    "solution": "import Std\n\nnamespace Knock068\n\nstructure Meters where\n  value : Nat\n\nstructure Seconds where\n  value : Nat\n\ndef addMeters (a b : Meters) : Meters := by\n  exact ⟨a.value + b.value⟩\n\nend Knock068\n"
+  },
+  {
+    "id": 69,
+    "chapter": 7,
+    "title": {
+      "ja": "整合性制約を持つデータ構造",
+      "en": "Records with consistency proofs"
+    },
+    "description": {
+      "ja": "開始値が終了値以下という制約を持つPortRangeの終了値を1増やすwidenを実装してください。",
+      "en": "Implement widen for a PortRange carrying the invariant start ≤ finish, incrementing its finish."
+    },
+    "hint": {
+      "ja": "既存のr.orderedとNat.le_succをつなげて新しい証明を作ります。",
+      "en": "Compose the existing proof r.ordered with Nat.le_succ to prove the extended bound."
+    },
+    "explanation": {
+      "ja": "構造体に証明フィールドを持たせると、更新処理は整合性を維持する証明も同時に提供しなくてはなりません。",
+      "en": "A proof field requires each construction or update to provide evidence that the consistency constraint still holds."
+    },
+    "exercise": "import Std\n\nnamespace Knock069\n\nstructure PortRange where\n  start : Nat\n  finish : Nat\n  ordered : start ≤ finish\n\ndef widen (r : PortRange) : PortRange := by\n  sorry -- TODO\n\nend Knock069\n",
+    "solution": "import Std\n\nnamespace Knock069\n\nstructure PortRange where\n  start : Nat\n  finish : Nat\n  ordered : start ≤ finish\n\ndef widen (r : PortRange) : PortRange := by\n  exact ⟨r.start, r.finish + 1, Nat.le_trans r.ordered (Nat.le_succ r.finish)⟩\n\nend Knock069\n"
+  },
+  {
+    "id": 70,
+    "chapter": 7,
+    "title": {
+      "ja": "型付き式の評価器",
+      "en": "A typed expression evaluator"
+    },
+    "description": {
+      "ja": "Expr NatとExpr Boolを区別するEvalの加算とゼロ判定の分岐を実装し、isZero(add(2,3))がfalseになることを証明してください。",
+      "en": "Implement addition and zero testing in the Expr Nat / Expr Bool evaluator, and prove that evaluating isZero(add(2,3)) yields false."
+    },
+    "hint": {
+      "ja": "evalで部分式を再帰的に評価し、Natの加算とdecideによるゼロ判定を行います。具体例は定義を計算すれば証明できます。",
+      "en": "Recursively evaluate subexpressions, using Nat addition and decide for the zero test. The concrete example follows by computation."
+    },
+    "explanation": {
+      "ja": "evalの返り値は式の型の添字そのものです。加算にBoolを与えるような式は構築できません。",
+      "en": "The result type of eval is exactly the expression's index. An expression such as adding a Bool cannot be constructed."
+    },
+    "exercise": "import Std\n\nnamespace Knock070\n\ninductive Expr : Type → Type where\n  | nat : Nat → Expr Nat\n  | bool : Bool → Expr Bool\n  | add : Expr Nat → Expr Nat → Expr Nat\n  | isZero : Expr Nat → Expr Bool\n\ndef eval : Expr α → α\n  | .nat n => n\n  | .bool b => b\n  | .add x y => sorry -- TODO: evaluate two natural expressions\n  | .isZero x => sorry -- TODO: check if a natural expression evaluates to zero\n\ntheorem eval_example :\n    eval (.isZero (.add (.nat 2) (.nat 3))) = false := by\n  sorry -- TODO\n\nend Knock070\n",
+    "solution": "import Std\n\nnamespace Knock070\n\ninductive Expr : Type → Type where\n  | nat : Nat → Expr Nat\n  | bool : Bool → Expr Bool\n  | add : Expr Nat → Expr Nat → Expr Nat\n  | isZero : Expr Nat → Expr Bool\n\ndef eval : Expr α → α\n  | .nat n => n\n  | .bool b => b\n  | .add x y => eval x + eval y\n  | .isZero x => decide (eval x = 0)\n\ntheorem eval_example :\n    eval (.isZero (.add (.nat 2) (.nat 3))) = false := by\n  rfl\n\nend Knock070\n"
+  },
+  {
+    "id": 71,
+    "chapter": 8,
+    "title": {
+      "ja": "filterの結果は条件を満たす",
+      "en": "Filter soundness"
+    },
+    "description": {
+      "ja": "述語pでフィルタした結果にxが含まれるならば、p x = trueであることを証明してください。",
+      "en": "Prove that if x belongs to the result of filtering by p, then p x is true."
+    },
+    "hint": {
+      "ja": "List.mem_filterはフィルタ後の所属を入力リストへの所属と述語の成立に分解します。",
+      "en": "List.mem_filter splits filtered membership into original membership and satisfaction of the predicate."
+    },
+    "explanation": {
+      "ja": "フィルタの結果から、要素が元のリストに属していた事実と条件を満たす事実を取り出せます。",
+      "en": "Filtered membership yields both original membership and satisfaction of the predicate."
+    },
+    "exercise": "import Std\n\nnamespace Knock071\n\ntheorem filter_sound {α : Type} (p : α → Bool) (xs : List α) (x : α)\n    (h : x ∈ xs.filter p) : p x = true := by\n  sorry -- TODO\n\nend Knock071\n",
+    "solution": "import Std\n\nnamespace Knock071\n\ntheorem filter_sound {α : Type} (p : α → Bool) (xs : List α) (x : α)\n    (h : x ∈ xs.filter p) : p x = true := by\n  exact (List.mem_filter.mp h).2\n\nend Knock071\n"
+  },
+  {
+    "id": 72,
+    "chapter": 8,
+    "title": {
+      "ja": "filterの取りこぼしがない",
+      "en": "Filter completeness"
+    },
+    "description": {
+      "ja": "元のリストに含まれ、条件pを満たす任意の要素がフィルタの結果にも含まれることを証明してください。",
+      "en": "Prove that every original list element satisfying p appears in the filtered result."
+    },
+    "hint": {
+      "ja": "List.mem_filter.mprで所属と述語成立の2つの証拠を組み合わせます。",
+      "en": "Use List.mem_filter.mpr to combine the two pieces of evidence."
+    },
+    "explanation": {
+      "ja": "071と合わせて、集合としての結果に過不足がないことを示しています。リストの順序や重複個数は別の性質です。",
+      "en": "Together with 071 this identifies the output membership exactly. Ordering and multiplicity are separate properties."
+    },
+    "exercise": "import Std\n\nnamespace Knock072\n\ntheorem filter_complete {α : Type} (p : α → Bool) (xs : List α) (x : α)\n    (hm : x ∈ xs) (hp : p x = true) : x ∈ xs.filter p := by\n  sorry -- TODO\n\nend Knock072\n",
+    "solution": "import Std\n\nnamespace Knock072\n\ntheorem filter_complete {α : Type} (p : α → Bool) (xs : List α) (x : α)\n    (hm : x ∈ xs) (hp : p x = true) : x ∈ xs.filter p := by\n  exact List.mem_filter.mpr ⟨hm, hp⟩\n\nend Knock072\n"
+  },
+  {
+    "id": 73,
+    "chapter": 8,
+    "title": {
+      "ja": "逆順を2回適用する",
+      "en": "Reversal is an involution"
+    },
+    "description": {
+      "ja": "任意のリストを2回逆順化すると元のリストに戻ることを証明してください。",
+      "en": "Prove that reversing an arbitrary list twice returns the original list."
+    },
+    "hint": {
+      "ja": "Mathlibに含まれるList.reverse_reverseという補題を活用できます。",
+      "en": "Look up and use the library lemma List.reverse_reverse."
+    },
+    "explanation": {
+      "ja": "標準ライブラリで既に確立した定理を再利用してよい問題です。定理の各引数が目標と一致することを確認します。",
+      "en": "This exercise reuses an established library theorem. Check that its arguments and conclusion match the goal."
+    },
+    "exercise": "import Std\n\nnamespace Knock073\n\ntheorem reverse_twice {α : Type} (xs : List α) :\n    xs.reverse.reverse = xs := by\n  sorry -- TODO\n\nend Knock073\n",
+    "solution": "import Std\n\nnamespace Knock073\n\ntheorem reverse_twice {α : Type} (xs : List α) :\n    xs.reverse.reverse = xs := by\n  exact List.reverse_reverse xs\n\nend Knock073\n"
+  },
+  {
+    "id": 74,
+    "chapter": 8,
+    "title": {
+      "ja": "恒等関数によるmap",
+      "en": "Mapping the identity"
+    },
+    "description": {
+      "ja": "恒等関数をすべての要素に適用してもリストが変化しないことを帰納法で証明してください。",
+      "en": "Prove by induction that mapping the identity function leaves a list unchanged."
+    },
+    "hint": {
+      "ja": "空リストではrfl、consではsimpでidの定義と帰納法の仮定を使います。",
+      "en": "Use rfl for the empty list, and simplify the identity and inductive equality for a cons."
+    },
+    "explanation": {
+      "ja": "写像が全要素に同じ値を返し、順序も変えないため、元のリストと完全に一致します。",
+      "en": "The identity maps each element to itself and the traversal keeps order, so the complete output equals the input."
+    },
+    "exercise": "import Std\n\nnamespace Knock074\n\ntheorem map_id_induction {α : Type} (xs : List α) :\n    xs.map id = xs := by\n  sorry -- TODO\n\nend Knock074\n",
+    "solution": "import Std\n\nnamespace Knock074\n\ntheorem map_id_induction {α : Type} (xs : List α) :\n    xs.map id = xs := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih => simp [ih]\n\nend Knock074\n"
+  },
+  {
+    "id": 75,
+    "chapter": 8,
+    "title": {
+      "ja": "mapの融合",
+      "en": "Map fusion"
+    },
+    "description": {
+      "ja": "連続する2回のmapを、2つの関数を合成した1回のmapで置き換えられることを証明してください。",
+      "en": "Prove that two successive maps can be replaced by one map of the composed function."
+    },
+    "hint": {
+      "ja": "xsによる帰納法で両辺の先頭要素と残りのリストを比較します。",
+      "en": "Induct on xs and compare the heads and tails of the two results."
+    },
+    "explanation": {
+      "ja": "合成関数により、中間リストを作る処理を結果を変えずに置き換えられます。これは結果の等価性の証明であり、速度を直接証明するものではありません。",
+      "en": "Composition preserves the result and permits removal of an intermediate list. The theorem proves equivalence, not a runtime speedup."
+    },
+    "exercise": "import Std\n\nnamespace Knock075\n\ntheorem map_fusion {α β γ : Type} (f : α → β) (g : β → γ) (xs : List α) :\n    (xs.map f).map g = xs.map (fun x => g (f x)) := by\n  sorry -- TODO\n\nend Knock075\n",
+    "solution": "import Std\n\nnamespace Knock075\n\ntheorem map_fusion {α β γ : Type} (f : α → β) (g : β → γ) (xs : List α) :\n    (xs.map f).map g = xs.map (fun x => g (f x)) := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih => simp [ih]\n\nend Knock075\n"
+  },
+  {
+    "id": 76,
+    "chapter": 8,
+    "title": {
+      "ja": "再帰と末尾再帰の計算結果",
+      "en": "Recursive and tail-recursive sums"
+    },
+    "description": {
+      "ja": "単純な再帰sumRecと累積値を持つsumAccが同じ合計を計算することを証明してください。",
+      "en": "Prove that the simple recursive sumRec and accumulator-based sumAcc calculate the same total."
+    },
+    "hint": {
+      "ja": "補題では累積値accをgeneralizingして帰納法を行います。Nat.add_assocで括弧を整理します。",
+      "en": "In the helper lemma, generalize the accumulator acc during induction, then regroup with Nat.add_assoc."
+    },
+    "explanation": {
+      "ja": "補題を一般化してsumAcc acc = acc + sumRecとすると、再帰呼び出しで変化する累積値にも仮定を適用できます。acc=0が求める結果です。",
+      "en": "Generalizing the lemma lets its hypothesis apply to the updated accumulator in each recursive call. Setting acc to zero gives the desired equivalence."
+    },
+    "exercise": "import Std\n\nnamespace Knock076\n\ndef sumRec : List Nat → Nat\n  | [] => 0\n  | x :: xs => x + sumRec xs\n\ndef sumAcc : List Nat → Nat → Nat\n  | [], acc => acc\n  | x :: xs, acc => sumAcc xs (acc + x)\n\ntheorem sumAcc_spec (xs : List Nat) (acc : Nat) :\n    sumAcc xs acc = acc + sumRec xs := by\n  sorry -- TODO\n\ntheorem sums_agree (xs : List Nat) :\n    sumAcc xs 0 = sumRec xs := by\n  simp [sumAcc_spec]\n\nend Knock076\n",
+    "solution": "import Std\n\nnamespace Knock076\n\ndef sumRec : List Nat → Nat\n  | [] => 0\n  | x :: xs => x + sumRec xs\n\ndef sumAcc : List Nat → Nat → Nat\n  | [], acc => acc\n  | x :: xs, acc => sumAcc xs (acc + x)\n\ntheorem sumAcc_spec (xs : List Nat) (acc : Nat) :\n    sumAcc xs acc = acc + sumRec xs := by\n  induction xs generalizing acc with\n  | nil => simp [sumAcc, sumRec]\n  | cons x xs ih => simp [sumAcc, sumRec, ih, Nat.add_assoc]\n\ntheorem sums_agree (xs : List Nat) :\n    sumAcc xs 0 = sumRec xs := by\n  simp [sumAcc_spec]\n\nend Knock076\n"
+  },
+  {
+    "id": 77,
+    "chapter": 8,
+    "title": {
+      "ja": "挿入ソートの整列性",
+      "en": "Insertion sort produces ordered output"
+    },
+    "description": {
+      "ja": "挿入が整列性を維持する補題を使い、挿入ソートの結果がすべて昇順であることを証明してください。",
+      "en": "Using the lemma that insertion preserves order, prove that insertion sort always produces nondecreasing output."
+    },
+    "hint": {
+      "ja": "sortは末尾をソートしてから先頭を挿入します。リストの帰納法でinsert_orderedを適用します。",
+      "en": "sort sorts the tail before inserting the head. Induct on the list and apply insert_ordered."
+    },
+    "explanation": {
+      "ja": "orderedは各先頭要素がすべての残りの要素以下であると定義しています。挿入の補題を組み合わせ、全リストの整列性を証明します。",
+      "en": "ordered requires each head to be no greater than every later element. Combining the insertion lemma recursively proves ordering for any list."
+    },
+    "exercise": "import Std\n\nnamespace Knock077\n\ndef ordered : List Nat → Prop\n  | [] => True\n  | x :: xs => (∀ y ∈ xs, x ≤ y) ∧ ordered xs\n\ndef insert (n : Nat) : List Nat → List Nat\n  | [] => [n]\n  | x :: xs => if n ≤ x then n :: x :: xs else x :: insert n xs\n\ndef sort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insert x (sort xs)\n\ntheorem mem_insert (n y : Nat) (xs : List Nat) :\n    y ∈ insert n xs ↔ y = n ∨ y ∈ xs := by\n  induction xs with\n  | nil => simp [insert]\n  | cons x xs ih =>\n    by_cases h : n ≤ x\n    · simp [insert, h]\n    · simp [insert, h, ih, or_left_comm]\n\ntheorem insert_ordered (n : Nat) (xs : List Nat) (hs : ordered xs) :\n    ordered (insert n xs) := by\n  induction xs with\n  | nil => simp [insert, ordered]\n  | cons x xs ih =>\n    simp only [ordered] at hs\n    by_cases h : n ≤ x\n    · rw [insert, if_pos h]\n      refine ⟨?_, hs⟩\n      intro y hy\n      rcases List.mem_cons.mp hy with heq | hy\n      · subst y\n        exact h\n      · exact Nat.le_trans h (hs.1 y hy)\n    · rw [insert, if_neg h]\n      refine ⟨?_, ih hs.2⟩\n      intro y hy\n      rcases (mem_insert n y xs).mp hy with heq | hy\n      · subst y\n        omega\n      · exact hs.1 y hy\n\ntheorem sort_ordered (xs : List Nat) : ordered (sort xs) := by\n  sorry -- TODO\n\nend Knock077\n",
+    "solution": "import Std\n\nnamespace Knock077\n\ndef ordered : List Nat → Prop\n  | [] => True\n  | x :: xs => (∀ y ∈ xs, x ≤ y) ∧ ordered xs\n\ndef insert (n : Nat) : List Nat → List Nat\n  | [] => [n]\n  | x :: xs => if n ≤ x then n :: x :: xs else x :: insert n xs\n\ndef sort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insert x (sort xs)\n\ntheorem mem_insert (n y : Nat) (xs : List Nat) :\n    y ∈ insert n xs ↔ y = n ∨ y ∈ xs := by\n  induction xs with\n  | nil => simp [insert]\n  | cons x xs ih =>\n    by_cases h : n ≤ x\n    · simp [insert, h]\n    · simp [insert, h, ih, or_left_comm]\n\ntheorem insert_ordered (n : Nat) (xs : List Nat) (hs : ordered xs) :\n    ordered (insert n xs) := by\n  induction xs with\n  | nil => simp [insert, ordered]\n  | cons x xs ih =>\n    simp only [ordered] at hs\n    by_cases h : n ≤ x\n    · rw [insert, if_pos h]\n      refine ⟨?_, hs⟩\n      intro y hy\n      rcases List.mem_cons.mp hy with heq | hy\n      · subst y\n        exact h\n      · exact Nat.le_trans h (hs.1 y hy)\n    · rw [insert, if_neg h]\n      refine ⟨?_, ih hs.2⟩\n      intro y hy\n      rcases (mem_insert n y xs).mp hy with heq | hy\n      · subst y\n        omega\n      · exact hs.1 y hy\n\ntheorem sort_ordered (xs : List Nat) : ordered (sort xs) := by\n  induction xs with\n  | nil => trivial\n  | cons x xs ih => exact insert_ordered x (sort xs) ih\n\nend Knock077\n"
+  },
+  {
+    "id": 78,
+    "chapter": 8,
+    "title": {
+      "ja": "ソートの要素数保存",
+      "en": "Sorting preserves multiplicities"
+    },
+    "description": {
+      "ja": "挿入ソートの前後で、任意の値vの出現回数が変化しないことを証明してください。",
+      "en": "Prove that insertion sort preserves the number of occurrences of every value v."
+    },
+    "hint": {
+      "ja": "挿入すると値nの出現回数だけが1増える補題count_insertを用います。",
+      "en": "Use count_insert, which states that insertion contributes exactly one occurrence of the inserted value."
+    },
+    "explanation": {
+      "ja": "077の整列性とこの出現回数の保存で、重複も含めたソートの基本仕様を満たします。",
+      "en": "Together with 077's ordering result, preservation of multiplicities establishes basic sorting correctness, including duplicates."
+    },
+    "exercise": "import Std\n\nnamespace Knock078\n\ndef insert (n : Nat) : List Nat → List Nat\n  | [] => [n]\n  | x :: xs => if n ≤ x then n :: x :: xs else x :: insert n xs\n\ndef sort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insert x (sort xs)\n\ndef occurs (v : Nat) : List Nat → Nat\n  | [] => 0\n  | x :: xs => (if x = v then 1 else 0) + occurs v xs\n\ntheorem count_insert (v n : Nat) (xs : List Nat) :\n    occurs v (insert n xs) = (if n = v then 1 else 0) + occurs v xs := by\n  induction xs with\n  | nil => simp [insert, occurs]\n  | cons x xs ih =>\n    by_cases h : n ≤ x\n    · simp [insert, h, occurs]\n    · simp [insert, h, occurs, ih] <;> omega\n\ntheorem count_sort (v : Nat) (xs : List Nat) :\n    occurs v (sort xs) = occurs v xs := by\n  sorry -- TODO\n\nend Knock078\n",
+    "solution": "import Std\n\nnamespace Knock078\n\ndef insert (n : Nat) : List Nat → List Nat\n  | [] => [n]\n  | x :: xs => if n ≤ x then n :: x :: xs else x :: insert n xs\n\ndef sort : List Nat → List Nat\n  | [] => []\n  | x :: xs => insert x (sort xs)\n\ndef occurs (v : Nat) : List Nat → Nat\n  | [] => 0\n  | x :: xs => (if x = v then 1 else 0) + occurs v xs\n\ntheorem count_insert (v n : Nat) (xs : List Nat) :\n    occurs v (insert n xs) = (if n = v then 1 else 0) + occurs v xs := by\n  induction xs with\n  | nil => simp [insert, occurs]\n  | cons x xs ih =>\n    by_cases h : n ≤ x\n    · simp [insert, h, occurs]\n    · simp [insert, h, occurs, ih] <;> omega\n\ntheorem count_sort (v : Nat) (xs : List Nat) :\n    occurs v (sort xs) = occurs v xs := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih => simp [sort, count_insert, occurs, ih]\n\nend Knock078\n"
+  },
+  {
+    "id": 79,
+    "chapter": 8,
+    "title": {
+      "ja": "整列済みデータの二分探索",
+      "en": "Binary search over sorted partitions"
+    },
+    "description": {
+      "ja": "整列済みデータをピボットで二分した探索木上で、探索の結果が要素の存在と同値であることを証明してください。平衡性や配列の分割実装は対象外です。",
+      "en": "Prove that binary search on a tree representing sorted pivot partitions succeeds exactly when the query is present. Balancing and array partition implementation are out of scope."
+    },
+    "hint": {
+      "ja": "orderedは左側がピボットより小さく右側が大きいと仮定します。q=k、q<k、それ以外の3ケースを考えます。",
+      "en": "ordered assumes all left elements are smaller than the pivot and all right elements are greater. Consider equality, less-than, and the remaining case."
+    },
+    "explanation": {
+      "ja": "大小関係から探さなくてよい一方の部分木を除外できます。帰納法で残る側の探索の正しさを利用します。配列の境界計算や時間計算量は別の証明が必要です。",
+      "en": "Ordering allows one subtree to be ruled out. Induction handles the remaining subtree. Array index bounds and time complexity require separate proofs."
+    },
+    "exercise": "import Std\n\nnamespace Knock079\n\ninductive Tree where\n  | empty\n  | node (left : Tree) (key : Nat) (right : Tree)\n\ndef contains : Tree → Nat → Prop\n  | .empty, _ => False\n  | .node l k r, q => q = k ∨ contains l q ∨ contains r q\n\ndef ordered : Tree → Prop\n  | .empty => True\n  | .node l k r =>\n      ordered l ∧ ordered r ∧\n      (∀ x, contains l x → x < k) ∧\n      (∀ x, contains r x → k < x)\n\ndef search : Tree → Nat → Bool\n  | .empty, _ => false\n  | .node l k r, q =>\n      if q = k then true else if q < k then search l q else search r q\n\ntheorem search_correct (t : Tree) (q : Nat) (h : ordered t) :\n    search t q = true ↔ contains t q := by\n  sorry -- TODO\n\nend Knock079\n",
+    "solution": "import Std\n\nnamespace Knock079\n\ninductive Tree where\n  | empty\n  | node (left : Tree) (key : Nat) (right : Tree)\n\ndef contains : Tree → Nat → Prop\n  | .empty, _ => False\n  | .node l k r, q => q = k ∨ contains l q ∨ contains r q\n\ndef ordered : Tree → Prop\n  | .empty => True\n  | .node l k r =>\n      ordered l ∧ ordered r ∧\n      (∀ x, contains l x → x < k) ∧\n      (∀ x, contains r x → k < x)\n\ndef search : Tree → Nat → Bool\n  | .empty, _ => false\n  | .node l k r, q =>\n      if q = k then true else if q < k then search l q else search r q\n\ntheorem search_correct (t : Tree) (q : Nat) (h : ordered t) :\n    search t q = true ↔ contains t q := by\n  induction t with\n  | empty => simp [search, contains]\n  | node l k r ihL ihR =>\n    simp only [ordered] at h\n    rcases h with ⟨hl, hr, hlt, hgt⟩\n    by_cases e : q = k\n    · simp [search, contains, e]\n    · by_cases lt : q < k\n      · simp only [search, if_neg e, if_pos lt, contains]\n        rw [ihL hl]\n        constructor\n        · intro hc\n          exact Or.inr (Or.inl hc)\n        · intro hc\n          rcases hc with heq | hc | hc\n          · contradiction\n          · exact hc\n          · have := hgt q hc\n            omega\n      · simp only [search, if_neg e, if_neg lt, contains]\n        rw [ihR hr]\n        constructor\n        · intro hc\n          exact Or.inr (Or.inr hc)\n        · intro hc\n          rcases hc with heq | hc | hc\n          · contradiction\n          · have := hlt q hc\n            omega\n          · exact hc\n\nend Knock079\n"
+  },
+  {
+    "id": 80,
+    "chapter": 8,
+    "title": {
+      "ja": "FIFOキューの抽象仕様",
+      "en": "FIFO queue refinement"
+    },
+    "description": {
+      "ja": "2つのリストで実装したキューについて、enqueueの抽象状態は末尾追加と等価であり、dequeueは先頭を取り除くことを証明してください。",
+      "en": "For a two-list queue, prove that enqueue appends to the abstract contents and dequeue removes its first item."
+    },
+    "hint": {
+      "ja": "contentsはfrontとback.reverseの結合です。dequeueではfrontが空の場合だけbackを逆順化します。",
+      "en": "contents is front appended to back.reverse. dequeue reverses back only when front is empty."
+    },
+    "explanation": {
+      "ja": "表示用の抽象リストに対するenqueue/dequeueの仕様と実装が一致します。複数操作もこの等価性を合成してFIFOとして扱えます。",
+      "en": "The implementation matches enqueue/dequeue over an abstract list. Composing these equalities establishes FIFO behavior across sequences of operations."
+    },
+    "exercise": "import Std\n\nnamespace Knock080\n\nstructure Queue where\n  front : List Nat\n  back : List Nat\n\ndef contents (q : Queue) : List Nat := q.front ++ q.back.reverse\n\ndef enqueue (q : Queue) (x : Nat) : Queue := ⟨q.front, x :: q.back⟩\n\ntheorem enqueue_spec (q : Queue) (x : Nat) :\n    contents (enqueue q x) = contents q ++ [x] := by\n  simp [contents, enqueue, List.append_assoc]\n\ndef dequeue (q : Queue) : Option (Nat × Queue) :=\n  match q.front with\n  | x :: xs => some (x, ⟨xs, q.back⟩)\n  | [] => match q.back.reverse with\n    | [] => none\n    | x :: xs => some (x, ⟨xs, []⟩)\n\ndef observe (out : Option (Nat × Queue)) : Option (Nat × List Nat) :=\n  out.map (fun (x, q) => (x, contents q))\n\ndef popList : List Nat → Option (Nat × List Nat)\n  | [] => none\n  | x :: xs => some (x, xs)\n\ntheorem dequeue_spec (q : Queue) :\n    observe (dequeue q) = popList (contents q) := by\n  sorry -- TODO\n\nend Knock080\n",
+    "solution": "import Std\n\nnamespace Knock080\n\nstructure Queue where\n  front : List Nat\n  back : List Nat\n\ndef contents (q : Queue) : List Nat := q.front ++ q.back.reverse\n\ndef enqueue (q : Queue) (x : Nat) : Queue := ⟨q.front, x :: q.back⟩\n\ntheorem enqueue_spec (q : Queue) (x : Nat) :\n    contents (enqueue q x) = contents q ++ [x] := by\n  simp [contents, enqueue, List.append_assoc]\n\ndef dequeue (q : Queue) : Option (Nat × Queue) :=\n  match q.front with\n  | x :: xs => some (x, ⟨xs, q.back⟩)\n  | [] => match q.back.reverse with\n    | [] => none\n    | x :: xs => some (x, ⟨xs, []⟩)\n\ndef observe (out : Option (Nat × Queue)) : Option (Nat × List Nat) :=\n  out.map (fun (x, q) => (x, contents q))\n\ndef popList : List Nat → Option (Nat × List Nat)\n  | [] => none\n  | x :: xs => some (x, xs)\n\ntheorem dequeue_spec (q : Queue) :\n    observe (dequeue q) = popList (contents q) := by\n  cases q with\n  | mk front back =>\n    cases front with\n    | nil =>\n      cases h : back.reverse <;> simp [dequeue, contents, observe, popList, h]\n    | cons x xs => simp [dequeue, contents, observe, popList]\n\nend Knock080\n"
+  },
+  {
+    "id": 81,
+    "chapter": 9,
+    "title": {
+      "ja": "信号機の状態遷移",
+      "en": "Traffic-light state machine"
+    },
+    "description": {
+      "ja": "赤→緑→黄→赤と動く信号機のモデルで、任意の状態から3回遷移すると元に戻ることを証明してください。",
+      "en": "For a light cycling red → green → yellow → red, prove that taking three transitions returns to the starting state."
+    },
+    "hint": {
+      "ja": "状態型は3つの有限ケースなのでcasesとrflを使えます。",
+      "en": "The state type has exactly three cases, so cases and rfl suffice."
+    },
+    "explanation": {
+      "ja": "許される状態を型、遷移を関数で表現すると有限状態機械の振る舞いを計算および証明できます。",
+      "en": "Representing states by a type and transitions by a function allows both computation and proof of finite-state behavior."
+    },
+    "exercise": "import Std\n\nnamespace Knock081\n\ninductive Light where\n  | red | green | yellow\n  deriving DecidableEq\n\ndef next : Light → Light\n  | .red => .green\n  | .green => .yellow\n  | .yellow => .red\n\ntheorem cycle3 (s : Light) : next (next (next s)) = s := by\n  sorry -- TODO\n\nend Knock081\n",
+    "solution": "import Std\n\nnamespace Knock081\n\ninductive Light where\n  | red | green | yellow\n  deriving DecidableEq\n\ndef next : Light → Light\n  | .red => .green\n  | .green => .yellow\n  | .yellow => .red\n\ntheorem cycle3 (s : Light) : next (next (next s)) = s := by\n  cases s <;> rfl\n\nend Knock081\n"
+  },
+  {
+    "id": 82,
+    "chapter": 9,
+    "title": {
+      "ja": "許可された遷移だけを行う",
+      "en": "Only permitted transitions"
+    },
+    "description": {
+      "ja": "信号機を更新するnextが許可遷移関係Allowedに必ず従うことを証明してください。",
+      "en": "Prove that each transition produced by next belongs to the permitted transition relation Allowed."
+    },
+    "hint": {
+      "ja": "状態を場合分けして、対応するAllowedのコンストラクタを使います。",
+      "en": "Split on the current state and use the corresponding Allowed constructor."
+    },
+    "explanation": {
+      "ja": "実装関数と仕様関係を分離します。証明によりnextは列挙された3つの許可遷移以外を実行できません。",
+      "en": "The implementation function is separate from the specification relation; the proof confirms next never performs a transition outside those three allowed transitions."
+    },
+    "exercise": "import Std\n\nnamespace Knock082\n\ninductive Light where\n  | red | green | yellow\n\ndef next : Light → Light\n  | .red => .green\n  | .green => .yellow\n  | .yellow => .red\n\ninductive Allowed : Light → Light → Prop where\n  | rg : Allowed .red .green\n  | gy : Allowed .green .yellow\n  | yr : Allowed .yellow .red\n\ntheorem next_allowed (s : Light) : Allowed s (next s) := by\n  sorry -- TODO\n\nend Knock082\n",
+    "solution": "import Std\n\nnamespace Knock082\n\ninductive Light where\n  | red | green | yellow\n\ndef next : Light → Light\n  | .red => .green\n  | .green => .yellow\n  | .yellow => .red\n\ninductive Allowed : Light → Light → Prop where\n  | rg : Allowed .red .green\n  | gy : Allowed .green .yellow\n  | yr : Allowed .yellow .red\n\ntheorem next_allowed (s : Light) : Allowed s (next s) := by\n  cases s <;> constructor\n\nend Knock082\n"
+  },
+  {
+    "id": 83,
+    "chapter": 9,
+    "title": {
+      "ja": "銀行口座の入出金モデル",
+      "en": "Bank-account transitions"
+    },
+    "description": {
+      "ja": "残高を整数で管理し、残高不足の出金を拒否する口座モデルについて、不足時には残高が変わらないことを証明してください。",
+      "en": "Model balance as an integer with withdrawals rejected for insufficient funds; prove that a rejected withdrawal leaves the balance unchanged."
+    },
+    "hint": {
+      "ja": "withdrawの遷移を展開して条件分岐をsplitし、残高不足の仮定からomegaで不可能な分岐を除外します。",
+      "en": "Unfold the withdrawal transition, split its guard and use omega with the insufficient-funds assumption to exclude the impossible branch."
+    },
+    "explanation": {
+      "ja": "引き落とし可能な場合だけ残高を減らします。このモデルには手数料、並行処理、通貨換算は含まれません。",
+      "en": "The balance decreases only on an affordable withdrawal. Fees, concurrency and exchange rates are outside this model."
+    },
+    "exercise": "import Std\n\nnamespace Knock083\n\ninductive Event where\n  | deposit (amount : Nat)\n  | withdraw (amount : Nat)\n\ndef step (balance : Int) : Event → Int\n  | .deposit n => balance + Int.ofNat n\n  | .withdraw n => if Int.ofNat n ≤ balance then balance - Int.ofNat n else balance\n\ntheorem reject_insufficient (b : Int) (n : Nat) (h : b < Int.ofNat n) :\n    step b (.withdraw n) = b := by\n  sorry -- TODO\n\nend Knock083\n",
+    "solution": "import Std\n\nnamespace Knock083\n\ninductive Event where\n  | deposit (amount : Nat)\n  | withdraw (amount : Nat)\n\ndef step (balance : Int) : Event → Int\n  | .deposit n => balance + Int.ofNat n\n  | .withdraw n => if Int.ofNat n ≤ balance then balance - Int.ofNat n else balance\n\ntheorem reject_insufficient (b : Int) (n : Nat) (h : b < Int.ofNat n) :\n    step b (.withdraw n) = b := by\n  simp only [step]\n  split <;> omega\n\nend Knock083\n"
+  },
+  {
+    "id": 84,
+    "chapter": 9,
+    "title": {
+      "ja": "残高の非負性",
+      "en": "Nonnegative account balances"
+    },
+    "description": {
+      "ja": "非負の整数残高から、入金または残高不足を拒否する出金を実行した後も、残高が非負であることを証明してください。",
+      "en": "Prove that starting from a nonnegative integer balance, deposits and guarded withdrawals preserve nonnegativity."
+    },
+    "hint": {
+      "ja": "イベントと出金条件について場合分けし、omegaで整数不等式を証明します。",
+      "en": "Split on the event and the withdrawal guard, then use omega for the integer inequalities."
+    },
+    "explanation": {
+      "ja": "自然数の切り捨て減算ではなく整数の残高を使い、出金条件によって負の残高を明示的に防いでいることを示します。",
+      "en": "Using an integer balance rather than saturating natural subtraction makes it explicit that the withdrawal guard prevents a negative balance."
+    },
+    "exercise": "import Std\n\nnamespace Knock084\n\ninductive Event where\n  | deposit (amount : Nat)\n  | withdraw (amount : Nat)\n\ndef step (balance : Int) : Event → Int\n  | .deposit n => balance + Int.ofNat n\n  | .withdraw n => if Int.ofNat n ≤ balance then balance - Int.ofNat n else balance\n\ntheorem preserve_nonnegative (b : Int) (e : Event) (h : 0 ≤ b) :\n    0 ≤ step b e := by\n  sorry -- TODO\n\nend Knock084\n",
+    "solution": "import Std\n\nnamespace Knock084\n\ninductive Event where\n  | deposit (amount : Nat)\n  | withdraw (amount : Nat)\n\ndef step (balance : Int) : Event → Int\n  | .deposit n => balance + Int.ofNat n\n  | .withdraw n => if Int.ofNat n ≤ balance then balance - Int.ofNat n else balance\n\ntheorem preserve_nonnegative (b : Int) (e : Event) (h : 0 ≤ b) :\n    0 ≤ step b e := by\n  cases e with\n  | deposit n =>\n    have hn : 0 ≤ Int.ofNat n := Int.natCast_nonneg n\n    simp only [step]\n    omega\n  | withdraw n => simp only [step]; split <;> omega\n\nend Knock084\n"
+  },
+  {
+    "id": 85,
+    "chapter": 9,
+    "title": {
+      "ja": "注文状態のモデル化",
+      "en": "Order-state transitions"
+    },
+    "description": {
+      "ja": "保留中→決済済み→発送済みという注文状態の遷移をモデル化し、保留中の発送イベントが無効であることを証明してください。",
+      "en": "Model pending, paid and shipped order states, and prove that a ship event has no effect while the order is pending."
+    },
+    "hint": {
+      "ja": "stepの定義では許可されない組み合わせは元の状態を返します。",
+      "en": "step returns the original state for all unlisted state/event combinations."
+    },
+    "explanation": {
+      "ja": "状態とイベントを分けた状態機械により、許可遷移がコード上で明示されます。保留からの直接発送は許可されません。",
+      "en": "Separating state and event exposes the permitted transitions in code. Direct shipment from pending is not included."
+    },
+    "exercise": "import Std\n\nnamespace Knock085\n\ninductive State where\n  | pending | paid | shipped | cancelled\n  deriving Repr\n\ninductive Event where\n  | pay | ship | cancel\n\ndef step : State → Event → State\n  | .pending, .pay => .paid\n  | .paid, .ship => .shipped\n  | .pending, .cancel => .cancelled\n  | .paid, .cancel => .cancelled\n  | s, _ => s\n\ntheorem cannot_ship_pending : step .pending .ship = .pending := by\n  sorry -- TODO\n\nend Knock085\n",
+    "solution": "import Std\n\nnamespace Knock085\n\ninductive State where\n  | pending | paid | shipped | cancelled\n  deriving Repr\n\ninductive Event where\n  | pay | ship | cancel\n\ndef step : State → Event → State\n  | .pending, .pay => .paid\n  | .paid, .ship => .shipped\n  | .pending, .cancel => .cancelled\n  | .paid, .cancel => .cancelled\n  | s, _ => s\n\ntheorem cannot_ship_pending : step .pending .ship = .pending := by\n  rfl\n\nend Knock085\n"
+  },
+  {
+    "id": 86,
+    "chapter": 9,
+    "title": {
+      "ja": "キャンセル済み注文の安全性",
+      "en": "Cancelled orders stay cancelled"
+    },
+    "description": {
+      "ja": "キャンセル済み注文に任意のイベントを適用してもキャンセル済みであることを証明してください。",
+      "en": "Prove that cancelled is an absorbing state: any subsequent event leaves an order cancelled."
+    },
+    "hint": {
+      "ja": "Eventは3ケースです。casesで各ケースを調べるとstepの定義で還元されます。",
+      "en": "Event has three cases. Use cases, then reduce each result via step."
+    },
+    "explanation": {
+      "ja": "吸収状態はイベントが繰り返されても抜け出せない状態です。返金や再注文を別途モデル化すれば追加の検証が必要です。",
+      "en": "An absorbing state cannot be escaped by subsequent events. Refund and reorder workflows would require additional modeling."
+    },
+    "exercise": "import Std\n\nnamespace Knock086\n\ninductive State where\n  | pending | paid | shipped | cancelled\n\ninductive Event where\n  | pay | ship | cancel\n\ndef step : State → Event → State\n  | .pending, .pay => .paid\n  | .paid, .ship => .shipped\n  | .pending, .cancel => .cancelled\n  | .paid, .cancel => .cancelled\n  | s, _ => s\n\ntheorem cancelled_absorbing (e : Event) :\n    step .cancelled e = .cancelled := by\n  sorry -- TODO\n\nend Knock086\n",
+    "solution": "import Std\n\nnamespace Knock086\n\ninductive State where\n  | pending | paid | shipped | cancelled\n\ninductive Event where\n  | pay | ship | cancel\n\ndef step : State → Event → State\n  | .pending, .pay => .paid\n  | .paid, .ship => .shipped\n  | .pending, .cancel => .cancelled\n  | .paid, .cancel => .cancelled\n  | s, _ => s\n\ntheorem cancelled_absorbing (e : Event) :\n    step .cancelled e = .cancelled := by\n  cases e <;> rfl\n\nend Knock086\n"
+  },
+  {
+    "id": 87,
+    "chapter": 9,
+    "title": {
+      "ja": "初期状態と不変条件",
+      "en": "Initial states and invariants"
+    },
+    "description": {
+      "ja": "倉庫の在庫が容量を超えないという不変条件について、在庫0の初期状態が条件を満たすことを証明してください。",
+      "en": "Prove that an empty initial warehouse satisfies the invariant that stock does not exceed capacity."
+    },
+    "hint": {
+      "ja": "initとValidを展開すると0 ≤ capacityになります。",
+      "en": "Unfold init and Valid to obtain 0 ≤ capacity."
+    },
+    "explanation": {
+      "ja": "帰納的なシステム検証では、最初に初期状態の成立を確認します。後から遷移が不変条件を保存することも必要です。",
+      "en": "Inductive system verification begins with the initial-state obligation. A separate preservation proof is then needed for transitions."
+    },
+    "exercise": "import Std\n\nnamespace Knock087\n\nstructure Warehouse where\n  stock : Nat\n  capacity : Nat\n\ndef Valid (s : Warehouse) : Prop := s.stock ≤ s.capacity\n\ndef init (capacity : Nat) : Warehouse := ⟨0, capacity⟩\n\ntheorem init_valid (capacity : Nat) : Valid (init capacity) := by\n  sorry -- TODO\n\nend Knock087\n",
+    "solution": "import Std\n\nnamespace Knock087\n\nstructure Warehouse where\n  stock : Nat\n  capacity : Nat\n\ndef Valid (s : Warehouse) : Prop := s.stock ≤ s.capacity\n\ndef init (capacity : Nat) : Warehouse := ⟨0, capacity⟩\n\ntheorem init_valid (capacity : Nat) : Valid (init capacity) := by\n  simp [Valid, init]\n\nend Knock087\n"
+  },
+  {
+    "id": 88,
+    "chapter": 9,
+    "title": {
+      "ja": "任意回数の遷移と不変条件",
+      "en": "Invariants over arbitrarily many transitions"
+    },
+    "description": {
+      "ja": "容量制約を守る1回の在庫遷移の補題を使って、任意のイベント列を実行した後も容量を超えないことを証明してください。",
+      "en": "Using the single-step capacity invariant, prove that executing any finite event sequence never exceeds capacity."
+    },
+    "hint": {
+      "ja": "イベント列上の帰納法を使い、状態sをgeneralizingしてください。",
+      "en": "Induct over the event list while generalizing s."
+    },
+    "explanation": {
+      "ja": "1ステップの保存性と初期成立をつなげると、任意の有限実行に対して不変条件が維持されることを示せます。このモデルは直列実行を仮定します。",
+      "en": "Single-step preservation plus an initial proof establishes the invariant for every finite run. This model assumes sequential execution."
+    },
+    "exercise": "import Std\n\nnamespace Knock088\n\ninductive Event where\n  | receive | remove\n\ndef step (capacity stock : Nat) : Event → Nat\n  | .receive => if stock < capacity then stock + 1 else stock\n  | .remove => if 0 < stock then stock - 1 else stock\n\ndef run (capacity stock : Nat) : List Event → Nat\n  | [] => stock\n  | e :: es => run capacity (step capacity stock e) es\n\ntheorem single_step (capacity stock : Nat) (e : Event)\n    (h : stock ≤ capacity) : step capacity stock e ≤ capacity := by\n  cases e <;> simp only [step] <;> split <;> omega\n\ntheorem run_valid (capacity stock : Nat) (events : List Event)\n    (h : stock ≤ capacity) : run capacity stock events ≤ capacity := by\n  sorry -- TODO\n\nend Knock088\n",
+    "solution": "import Std\n\nnamespace Knock088\n\ninductive Event where\n  | receive | remove\n\ndef step (capacity stock : Nat) : Event → Nat\n  | .receive => if stock < capacity then stock + 1 else stock\n  | .remove => if 0 < stock then stock - 1 else stock\n\ndef run (capacity stock : Nat) : List Event → Nat\n  | [] => stock\n  | e :: es => run capacity (step capacity stock e) es\n\ntheorem single_step (capacity stock : Nat) (e : Event)\n    (h : stock ≤ capacity) : step capacity stock e ≤ capacity := by\n  cases e <;> simp only [step] <;> split <;> omega\n\ntheorem run_valid (capacity stock : Nat) (events : List Event)\n    (h : stock ≤ capacity) : run capacity stock events ≤ capacity := by\n  induction events generalizing stock with\n  | nil => exact h\n  | cons e es ih => exact ih (step capacity stock e) (single_step capacity stock e h)\n\nend Knock088\n"
+  },
+  {
+    "id": 89,
+    "chapter": 9,
+    "title": {
+      "ja": "イベント再生とチェックポイント",
+      "en": "Event replay and checkpoints"
+    },
+    "description": {
+      "ja": "イベント列を前半と後半に分けて、前半の結果をチェックポイントとして後半を再生すると、一括再生と同じになることを証明してください。",
+      "en": "Prove that replaying a prefix, checkpointing its result, then replaying the suffix equals replaying the complete event sequence."
+    },
+    "hint": {
+      "ja": "前半のリストxsについて帰納法を行い、状態をgeneralizingします。",
+      "en": "Induct on the prefix xs and generalize the state."
+    },
+    "explanation": {
+      "ja": "決定的な状態更新では、同じ順番に同じイベントを実行する限り、途中のチェックポイントで動作を分割できます。重複配送への耐性とは別の性質です。",
+      "en": "Deterministic updates can be split at a checkpoint provided events retain their order. This is not a statement about duplicate delivery."
+    },
+    "exercise": "import Std\n\nnamespace Knock089\n\ndef replay (balance : Int) : List Int → Int\n  | [] => balance\n  | delta :: es => replay (balance + delta) es\n\ntheorem checkpoint_equivalent (s : Int) (xs ys : List Int) :\n    replay s (xs ++ ys) = replay (replay s xs) ys := by\n  sorry -- TODO\n\nend Knock089\n",
+    "solution": "import Std\n\nnamespace Knock089\n\ndef replay (balance : Int) : List Int → Int\n  | [] => balance\n  | delta :: es => replay (balance + delta) es\n\ntheorem checkpoint_equivalent (s : Int) (xs ys : List Int) :\n    replay s (xs ++ ys) = replay (replay s xs) ys := by\n  induction xs generalizing s with\n  | nil => rfl\n  | cons x xs ih => simp [replay, ih]\n\nend Knock089\n"
+  },
+  {
+    "id": 90,
+    "chapter": 9,
+    "title": {
+      "ja": "安全性と活性を区別する",
+      "en": "Distinguishing safety and liveness"
+    },
+    "description": {
+      "ja": "カウンタを1ずつ減らすtickモデルで、任意のk回のtick後に値が元以下であることと、n回tickすると必ず0になることを確認してください。tickが実行され続けることを仮定します。",
+      "en": "In a countdown tick model, verify that the value never exceeds its original value and reaches zero after n ticks. Continued ticking is an explicit assumption."
+    },
+    "hint": {
+      "ja": "安全性の補題はtick回数の帰納法で証明済みです。到達性は初期値nについて帰納法を使います。",
+      "en": "The safety lemma is provided by induction over tick count; prove eventual completion by induction on the initial value n."
+    },
+    "explanation": {
+      "ja": "安全性は望ましくない状態に入らないこと、活性は望ましい状態への到達です。このモデルの到達性にはスケジューラがtickを実施する仮定があります。",
+      "en": "Safety rules out bad states; liveness requires eventual good states. Here reaching zero assumes the scheduler continues executing ticks."
+    },
+    "exercise": "import Std\n\nnamespace Knock090\n\ndef run (n : Nat) : Nat → Nat\n  | 0 => n\n  | k + 1 => run (n - 1) k\n\ntheorem safe (n k : Nat) : run n k ≤ n := by\n  induction k generalizing n with\n  | zero => exact Nat.le_refl n\n  | succ k ih =>\n    simp only [run]\n    exact Nat.le_trans (ih (n - 1)) (by omega)\n\ntheorem finishes (n : Nat) : run n n = 0 := by\n  sorry -- TODO\n\nend Knock090\n",
+    "solution": "import Std\n\nnamespace Knock090\n\ndef run (n : Nat) : Nat → Nat\n  | 0 => n\n  | k + 1 => run (n - 1) k\n\ntheorem safe (n k : Nat) : run n k ≤ n := by\n  induction k generalizing n with\n  | zero => exact Nat.le_refl n\n  | succ k ih =>\n    simp only [run]\n    exact Nat.le_trans (ih (n - 1)) (by omega)\n\ntheorem finishes (n : Nat) : run n n = 0 := by\n  induction n with\n  | zero => rfl\n  | succ n ih => simpa [run] using ih\n\nend Knock090\n"
+  },
+  {
+    "id": 91,
+    "chapter": 10,
+    "title": {
+      "ja": "Zero TrustのDefault Deny",
+      "en": "Zero Trust default deny"
+    },
+    "description": {
+      "ja": "ロール保有とリソースへの明示的許可の両方が必要なアクセス制御において、明示的許可がない場合は必ず拒否されることを証明してください。",
+      "en": "For access control requiring both a role and explicit resource permission, prove access is always denied when explicit permission is absent."
+    },
+    "hint": {
+      "ja": "hasRoleのBoolについてcasesし、canAccessを計算します。",
+      "en": "Split on hasRole and reduce canAccess in both Boolean cases."
+    },
+    "explanation": {
+      "ja": "条件をANDで組み合わせるため許可がない状態は必ず拒否です。実環境の認証やポリシー設定がモデルに従うことは別途確認が必要です。",
+      "en": "The AND guard means missing permission always yields denial. Real authentication and policy configuration must still be checked against this abstract model."
+    },
+    "exercise": "import Std\n\nnamespace Knock091\n\ndef canAccess (hasRole resourceAllowed : Bool) : Bool :=\n  hasRole && resourceAllowed\n\ntheorem defaultDeny (hasRole : Bool) :\n    canAccess hasRole false = false := by\n  sorry -- TODO\n\nend Knock091\n",
+    "solution": "import Std\n\nnamespace Knock091\n\ndef canAccess (hasRole resourceAllowed : Bool) : Bool :=\n  hasRole && resourceAllowed\n\ntheorem defaultDeny (hasRole : Bool) :\n    canAccess hasRole false = false := by\n  cases hasRole <;> rfl\n\nend Knock091\n"
+  },
+  {
+    "id": 92,
+    "chapter": 10,
+    "title": {
+      "ja": "RBACにおける権限境界",
+      "en": "RBAC permission boundaries"
+    },
+    "description": {
+      "ja": "閲覧者、編集者、管理者のうち管理者だけが削除可能なモデルで、削除できることと管理者であることが同値だと証明してください。",
+      "en": "Prove that deletion permission is equivalent to being an administrator in a model with viewer, editor and admin roles."
+    },
+    "hint": {
+      "ja": "Roleをcasesで3ケースに分け、canDeleteを簡約します。",
+      "en": "Split Role into its three constructors and simplify canDelete."
+    },
+    "explanation": {
+      "ja": "同値性は管理者に権限があることだけでなく、それ以外に権限がないことも示します。",
+      "en": "The equivalence proves both completeness for admins and denial for all other roles."
+    },
+    "exercise": "import Std\n\nnamespace Knock092\n\ninductive Role where\n  | viewer | editor | admin\n  deriving DecidableEq\n\ndef canDelete : Role → Bool\n  | .admin => true\n  | _ => false\n\ntheorem delete_only_admin (r : Role) :\n    canDelete r = true ↔ r = .admin := by\n  sorry -- TODO\n\nend Knock092\n",
+    "solution": "import Std\n\nnamespace Knock092\n\ninductive Role where\n  | viewer | editor | admin\n  deriving DecidableEq\n\ndef canDelete : Role → Bool\n  | .admin => true\n  | _ => false\n\ntheorem delete_only_admin (r : Role) :\n    canDelete r = true ↔ r = .admin := by\n  cases r <;> simp [canDelete]\n\nend Knock092\n"
+  },
+  {
+    "id": 93,
+    "chapter": 10,
+    "title": {
+      "ja": "サービス間通信のPolicy Matrix",
+      "en": "Service-to-service policy matrix"
+    },
+    "description": {
+      "ja": "フロントエンド→APIとAPI→DBだけを許可する通信モデルで、実装の結果がPolicy Matrixと完全に一致することを証明してください。",
+      "en": "Prove that the network decision matches a policy matrix allowing only frontend-to-API and API-to-database communications."
+    },
+    "hint": {
+      "ja": "送信元・送信先をそれぞれcasesし、9つのケースを検証します。",
+      "en": "Case-split both source and destination, checking the nine combinations."
+    },
+    "explanation": {
+      "ja": "有限なサービス集合の全組み合わせについて、許可と拒否の両方が仕様と一致することを示します。TLSや実際のサービスメッシュへの適用はモデル外です。",
+      "en": "The proof covers all pairs in the finite service set, including allowed and denied requests. TLS and deployment into a real service mesh are out of scope."
+    },
+    "exercise": "import Std\n\nnamespace Knock093\n\ninductive Service where\n  | frontend | api | db\n  deriving DecidableEq\n\ndef Policy (src dst : Service) : Prop :=\n  (src = .frontend ∧ dst = .api) ∨ (src = .api ∧ dst = .db)\n\ndef canConnect : Service → Service → Bool\n  | .frontend, .api => true\n  | .api, .db => true\n  | _, _ => false\n\ntheorem policy_exact (src dst : Service) :\n    canConnect src dst = true ↔ Policy src dst := by\n  sorry -- TODO\n\nend Knock093\n",
+    "solution": "import Std\n\nnamespace Knock093\n\ninductive Service where\n  | frontend | api | db\n  deriving DecidableEq\n\ndef Policy (src dst : Service) : Prop :=\n  (src = .frontend ∧ dst = .api) ∨ (src = .api ∧ dst = .db)\n\ndef canConnect : Service → Service → Bool\n  | .frontend, .api => true\n  | .api, .db => true\n  | _, _ => false\n\ntheorem policy_exact (src dst : Service) :\n    canConnect src dst = true ↔ Policy src dst := by\n  cases src <;> cases dst <;> simp [canConnect, Policy]\n\nend Knock093\n"
+  },
+  {
+    "id": 94,
+    "chapter": 10,
+    "title": {
+      "ja": "リトライによる二重処理の防止",
+      "en": "Idempotent retries"
+    },
+    "description": {
+      "ja": "処理済みIDを記録する請求処理で、同じIDと同じ金額のリクエストを2回実行した場合に1回と同じ状態になることを証明してください。",
+      "en": "Prove that applying the same request ID and amount twice to a charge model has the same effect as applying it once."
+    },
+    "hint": {
+      "ja": "IDがすでに登録されている場合と、初回の処理で登録される場合に分けます。",
+      "en": "Split on whether the ID was processed already or is inserted during the first charge."
+    },
+    "explanation": {
+      "ja": "処理済みIDの記録と合計更新を同一の原子的な状態遷移として表現しています。実システムではその原子性と同時実行を保証する必要があります。",
+      "en": "The processed-ID record and total update are modeled as one atomic transition. A real implementation must enforce this atomicity under concurrency."
+    },
+    "exercise": "import Std\n\nnamespace Knock094\n\nstructure Ledger where\n  processed : List Nat\n  total : Nat\n\ndef charge (s : Ledger) (id amount : Nat) : Ledger :=\n  if id ∈ s.processed then s else ⟨id :: s.processed, s.total + amount⟩\n\ntheorem idempotent (s : Ledger) (id amount : Nat) :\n    charge (charge s id amount) id amount = charge s id amount := by\n  sorry -- TODO\n\nend Knock094\n",
+    "solution": "import Std\n\nnamespace Knock094\n\nstructure Ledger where\n  processed : List Nat\n  total : Nat\n\ndef charge (s : Ledger) (id amount : Nat) : Ledger :=\n  if id ∈ s.processed then s else ⟨id :: s.processed, s.total + amount⟩\n\ntheorem idempotent (s : Ledger) (id amount : Nat) :\n    charge (charge s id amount) id amount = charge s id amount := by\n  by_cases h : id ∈ s.processed <;> simp [charge, h]\n\nend Knock094\n"
+  },
+  {
+    "id": 95,
+    "chapter": 10,
+    "title": {
+      "ja": "Podのリソース制約",
+      "en": "Pod resource-limit constraint"
+    },
+    "description": {
+      "ja": "簡略化したAdmissionモデルで、リソースrequestがlimit以下のときだけPodを許可する判定の正しさを証明してください。",
+      "en": "In a simplified admission model, prove that a Pod is admitted exactly when its resource request is at most its limit."
+    },
+    "hint": {
+      "ja": "decideで計算可能な命題をBoolに変換しています。simpで命題に戻すことができます。",
+      "en": "decide turns a decidable proposition into Bool; simp relates it back to the proposition."
+    },
+    "explanation": {
+      "ja": "これは単一リソース・整数単位でのrequest/limit検証です。Kubernetes全体のAdmissionやクラスタのスケジューリング可能性までは保証しません。",
+      "en": "This models only one integer-valued resource's request/limit check, not the rest of Kubernetes admission or cluster schedulability."
+    },
+    "exercise": "import Std\n\nnamespace Knock095\n\ndef admitPod (request limit : Nat) : Bool := decide (request ≤ limit)\n\ntheorem admitPod_exact (request limit : Nat) :\n    admitPod request limit = true ↔ request ≤ limit := by\n  sorry -- TODO\n\nend Knock095\n",
+    "solution": "import Std\n\nnamespace Knock095\n\ndef admitPod (request limit : Nat) : Bool := decide (request ≤ limit)\n\ntheorem admitPod_exact (request limit : Nat) :\n    admitPod request limit = true ↔ request ≤ limit := by\n  simp [admitPod]\n\nend Knock095\n"
+  },
+  {
+    "id": 96,
+    "chapter": 10,
+    "title": {
+      "ja": "ロールアウトの最低稼働数",
+      "en": "Minimum-ready replicas during rollout"
+    },
+    "description": {
+      "ja": "稼働中のレプリカを1つ減らす操作は最低数を上回る場合だけ許可するモデルで、最低稼働数が維持されることを証明してください。",
+      "en": "Prove that intentionally removing a ready replica preserves the minimum-ready threshold when removal is allowed only above that threshold."
+    },
+    "hint": {
+      "ja": "ガードをsplitし、どちらの分岐でもminimum ≤ ...をomegaで示します。",
+      "en": "Split the guard and use omega to prove minimum ≤ the resulting ready count in both branches."
+    },
+    "explanation": {
+      "ja": "この証明は意図的な逐次削除操作にのみ適用されます。実際のPodの突然の障害、状態観測の遅延、並行更新は別の仮定が必要です。",
+      "en": "The proof covers only intentional sequential removal. Sudden Pod failures, stale observations and concurrent updates need extra assumptions."
+    },
+    "exercise": "import Std\n\nnamespace Knock096\n\ndef rolloutStep (ready minimum : Nat) : Nat :=\n  if minimum < ready then ready - 1 else ready\n\ntheorem preserve_minimum (ready minimum : Nat) (h : minimum ≤ ready) :\n    minimum ≤ rolloutStep ready minimum := by\n  sorry -- TODO\n\nend Knock096\n",
+    "solution": "import Std\n\nnamespace Knock096\n\ndef rolloutStep (ready minimum : Nat) : Nat :=\n  if minimum < ready then ready - 1 else ready\n\ntheorem preserve_minimum (ready minimum : Nat) (h : minimum ≤ ready) :\n    minimum ≤ rolloutStep ready minimum := by\n  unfold rolloutStep\n  split <;> omega\n\nend Knock096\n"
+  },
+  {
+    "id": 97,
+    "chapter": 10,
+    "title": {
+      "ja": "在庫の過剰販売を禁止する",
+      "en": "Prevent inventory overselling"
+    },
+    "description": {
+      "ja": "販売数量が在庫以下のときのみ販売成功となるsellについて、成功時の残在庫と販売数を足すと元在庫に戻ることを証明してください。",
+      "en": "For sell accepting only quantities at most the stock, prove that a successful sale conserves stock as quantity plus remaining stock."
+    },
+    "hint": {
+      "ja": "sellのif条件で場合分けします。成功分岐ではsomeの等式から残在庫がstock-qtyと分かります。",
+      "en": "Split the guard in sell. In the successful branch, equality of some values identifies remaining stock as stock - qty."
+    },
+    "explanation": {
+      "ja": "非負の自然数を使うだけでは過剰販売を拒否したことになりません。成功分岐のガードと保存則により、切り捨て減算による在庫不整合を回避します。",
+      "en": "Using Nat alone does not reject overselling. The success guard and conservation equation explicitly exclude inconsistent saturating subtraction."
+    },
+    "exercise": "import Std\n\nnamespace Knock097\n\ndef sell (stock qty : Nat) : Option Nat :=\n  if qty ≤ stock then some (stock - qty) else none\n\ntheorem sell_conserves (stock qty remaining : Nat)\n    (h : sell stock qty = some remaining) :\n    stock = qty + remaining := by\n  sorry -- TODO\n\nend Knock097\n",
+    "solution": "import Std\n\nnamespace Knock097\n\ndef sell (stock qty : Nat) : Option Nat :=\n  if qty ≤ stock then some (stock - qty) else none\n\ntheorem sell_conserves (stock qty remaining : Nat)\n    (h : sell stock qty = some remaining) :\n    stock = qty + remaining := by\n  unfold sell at h\n  split at h\n  · simp at h\n    omega\n  · simp at h\n\nend Knock097\n"
+  },
+  {
+    "id": 98,
+    "chapter": 10,
+    "title": {
+      "ja": "決済前の発送を禁止する",
+      "en": "Prevent unpaid shipment"
+    },
+    "description": {
+      "ja": "発送済みならば決済済みである不変条件を持つ注文モデルにおいて、shipがこの不変条件を保存することを証明してください。",
+      "en": "In an order model with the invariant shipped implies paid, prove that ship preserves this invariant."
+    },
+    "hint": {
+      "ja": "paidがtrueの場合だけshippedがtrueになります。それ以外では状態を変えません。",
+      "en": "Only a paid order is marked shipped; otherwise the state is unchanged."
+    },
+    "explanation": {
+      "ja": "不変条件は不正な到達状態を除外するものです。データベース、決済サービスとの同期や並行処理はこのモデルに含みません。",
+      "en": "The invariant excludes an invalid reachable state. Database/payment-service synchronization and concurrency are outside this model."
+    },
+    "exercise": "import Std\n\nnamespace Knock098\n\nstructure Order where\n  paid : Bool\n  shipped : Bool\n\ndef Valid (o : Order) : Prop := o.shipped = true → o.paid = true\n\ndef ship (o : Order) : Order :=\n  if o.paid then { o with shipped := true } else o\n\ntheorem ship_valid (o : Order) (h : Valid o) : Valid (ship o) := by\n  sorry -- TODO\n\nend Knock098\n",
+    "solution": "import Std\n\nnamespace Knock098\n\nstructure Order where\n  paid : Bool\n  shipped : Bool\n\ndef Valid (o : Order) : Prop := o.shipped = true → o.paid = true\n\ndef ship (o : Order) : Order :=\n  if o.paid then { o with shipped := true } else o\n\ntheorem ship_valid (o : Order) (h : Valid o) : Valid (ship o) := by\n  unfold ship\n  split\n  · simp_all [Valid]\n  · exact h\n\nend Knock098\n"
+  },
+  {
+    "id": 99,
+    "chapter": 10,
+    "title": {
+      "ja": "追記型ログの状態復元",
+      "en": "Recovery from an append-only log"
+    },
+    "description": {
+      "ja": "追記専用ログeventsから状態を復元するrecoverについて、イベント1件の追記後に復元する結果が、現在状態へのイベント適用と一致することを証明してください。",
+      "en": "Prove that recovering from an append-only log extended by one event equals applying that event to the recovered prior state."
+    },
+    "hint": {
+      "ja": "ログの長さについて帰納法を行い、復元開始時の状態をgeneralizingします。",
+      "en": "Induct on the log and generalize the initial state."
+    },
+    "explanation": {
+      "ja": "ログの意味を決定的な状態遷移として定義し、追記についての復元仕様を示します。実際のWALの永続性、順序保証、破損検出は別問題です。",
+      "en": "The recovery semantics is a deterministic transition fold. The append theorem models recovery semantics, not physical WAL durability, ordering guarantees or corruption checks."
+    },
+    "exercise": "import Std\n\nnamespace Knock099\n\ninductive Event where\n  | put (n : Nat)\n  | increment\n\ndef applyEvent (state : Nat) : Event → Nat\n  | .put n => n\n  | .increment => state + 1\n\ndef recover (state : Nat) : List Event → Nat\n  | [] => state\n  | e :: es => recover (applyEvent state e) es\n\ntheorem recover_append (s : Nat) (events : List Event) (e : Event) :\n    recover s (events ++ [e]) = applyEvent (recover s events) e := by\n  sorry -- TODO\n\nend Knock099\n",
+    "solution": "import Std\n\nnamespace Knock099\n\ninductive Event where\n  | put (n : Nat)\n  | increment\n\ndef applyEvent (state : Nat) : Event → Nat\n  | .put n => n\n  | .increment => state + 1\n\ndef recover (state : Nat) : List Event → Nat\n  | [] => state\n  | e :: es => recover (applyEvent state e) es\n\ntheorem recover_append (s : Nat) (events : List Event) (e : Event) :\n    recover s (events ++ [e]) = applyEvent (recover s events) e := by\n  induction events generalizing s with\n  | nil => rfl\n  | cons x xs ih => simp [recover, ih]\n\nend Knock099\n"
+  },
+  {
+    "id": 100,
+    "chapter": 10,
+    "title": {
+      "ja": "注文・決済・在庫の総合検証",
+      "en": "Integrated inventory, payment and shipment"
+    },
+    "description": {
+      "ja": "予約、決済、発送を行う簡略化したシステムで、①在庫と予約数の合計は初期容量に等しい、②決済数は予約数以下、③発送数は決済数以下、という3つの不変条件が任意のイベント列で成立することを証明してください。",
+      "en": "In a simplified reservation, payment and shipment system, prove three invariants over any finite event sequence: available + reserved equals initial capacity, paid ≤ reserved, and shipped ≤ paid."
+    },
+    "hint": {
+      "ja": "初期状態と単一遷移の補題を使います。イベント列で帰納法を行い、状態をgeneralizingして次状態に帰納法の仮定を適用します。",
+      "en": "Use the initial-state and single-step lemmas. Induct over the event list, generalizing the state so the induction hypothesis applies to the next state."
+    },
+    "explanation": {
+      "ja": "在庫の予約・決済・発送をカウンタとガードのある直列な状態遷移に落とし込みました。任意回数の許可された遷移で3つの不変条件を証明でき、初期状態から開始する実行に適用できます。この小型モデルは個々の注文ID、並行処理や障害を抽象化しています。",
+      "en": "The model reduces reservations, payments and shipments to guarded sequential counter updates. It proves the three invariants for arbitrarily long finite runs, including the initial state. Individual order IDs, concurrency and failures are abstracted away."
+    },
+    "exercise": "import Std\n\nnamespace Knock100\n\nstructure State where\n  available : Nat\n  reserved : Nat\n  paid : Nat\n  shipped : Nat\n\ninductive Event where\n  | reserve | pay | ship\n\ndef Valid (capacity : Nat) (s : State) : Prop :=\n  s.available + s.reserved = capacity ∧\n  s.paid ≤ s.reserved ∧ s.shipped ≤ s.paid\n\ndef init (capacity : Nat) : State := ⟨capacity, 0, 0, 0⟩\n\ndef step (s : State) : Event → State\n  | .reserve =>\n      if 0 < s.available then\n        { s with available := s.available - 1, reserved := s.reserved + 1 }\n      else s\n  | .pay => if s.paid < s.reserved then { s with paid := s.paid + 1 } else s\n  | .ship => if s.shipped < s.paid then { s with shipped := s.shipped + 1 } else s\n\ndef run (s : State) : List Event → State\n  | [] => s\n  | e :: es => run (step s e) es\n\ntheorem init_valid (c : Nat) : Valid c (init c) := by\n  simp [Valid, init]\n\ntheorem step_valid (c : Nat) (s : State) (e : Event) (h : Valid c s) :\n    Valid c (step s e) := by\n  cases s with\n  | mk available reserved paid shipped =>\n    cases e <;> simp only [step] <;> split <;> simp_all [Valid] <;> omega\n\ntheorem run_valid (c : Nat) (s : State) (es : List Event) (h : Valid c s) :\n    Valid c (run s es) := by\n  sorry -- TODO\n\ntheorem system_valid (c : Nat) (es : List Event) :\n    Valid c (run (init c) es) :=\n  run_valid c (init c) es (init_valid c)\n\nend Knock100\n",
+    "solution": "import Std\n\nnamespace Knock100\n\nstructure State where\n  available : Nat\n  reserved : Nat\n  paid : Nat\n  shipped : Nat\n\ninductive Event where\n  | reserve | pay | ship\n\ndef Valid (capacity : Nat) (s : State) : Prop :=\n  s.available + s.reserved = capacity ∧\n  s.paid ≤ s.reserved ∧ s.shipped ≤ s.paid\n\ndef init (capacity : Nat) : State := ⟨capacity, 0, 0, 0⟩\n\ndef step (s : State) : Event → State\n  | .reserve =>\n      if 0 < s.available then\n        { s with available := s.available - 1, reserved := s.reserved + 1 }\n      else s\n  | .pay => if s.paid < s.reserved then { s with paid := s.paid + 1 } else s\n  | .ship => if s.shipped < s.paid then { s with shipped := s.shipped + 1 } else s\n\ndef run (s : State) : List Event → State\n  | [] => s\n  | e :: es => run (step s e) es\n\ntheorem init_valid (c : Nat) : Valid c (init c) := by\n  simp [Valid, init]\n\ntheorem step_valid (c : Nat) (s : State) (e : Event) (h : Valid c s) :\n    Valid c (step s e) := by\n  cases s with\n  | mk available reserved paid shipped =>\n    cases e <;> simp only [step] <;> split <;> simp_all [Valid] <;> omega\n\ntheorem run_valid (c : Nat) (s : State) (es : List Event) (h : Valid c s) :\n    Valid c (run s es) := by\n  induction es generalizing s with\n  | nil => exact h\n  | cons e es ih => exact ih (step s e) (step_valid c s e h)\n\ntheorem system_valid (c : Nat) (es : List Event) :\n    Valid c (run (init c) es) :=\n  run_valid c (init c) es (init_valid c)\n\nend Knock100\n"
+  }
+]

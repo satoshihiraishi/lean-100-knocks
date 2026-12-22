@@ -1,0 +1,160 @@
+:root {
+  --sl-color-accent-low: #0b333e;
+  --sl-color-accent: #26a9a6;
+  --sl-color-accent-high: #c8faf3;
+  --sl-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sl-content-width: 49rem;
+  --knock-border: var(--sl-color-gray-5);
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #ddf4ef;
+  --sl-color-accent: #117c77;
+  --sl-color-accent-high: #074647;
+}
+.sl-markdown-content .knock-reveal {
+  border: 1px solid var(--knock-border);
+  background-color: var(--sl-color-black);
+  padding: 1rem 1.15rem;
+  border-radius: .65rem;
+}
+.sl-markdown-content .knock-reveal > summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--sl-color-text);
+  padding: .2rem 0;
+}
+.sl-markdown-content .knock-reveal[open] > summary {
+  margin-bottom: 1rem;
+}
+.sl-markdown-content .knock-reveal > :last-child {
+  margin-bottom: .1rem;
+}
+.sl-markdown-content .course-lead {
+  font-size: 1.16rem;
+}
+.sl-markdown-content .knock-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+  color: var(--sl-color-gray-2);
+  font-size: .85rem;
+  margin: .3rem 0 1rem;
+}
+.sl-markdown-content .knock-level {
+  padding: .18rem .65rem;
+  border: 1px solid var(--knock-border);
+  border-radius: 1rem;
+  color: var(--sl-color-accent-high);
+  font-size: .8rem;
+  font-weight: 600;
+}
+.knock-progress-card {
+  padding: 1.25rem;
+  border: 1px solid var(--knock-border);
+  border-radius: .75rem;
+  background: var(--sl-color-black);
+}
+.knock-progress-card .progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 650;
+  gap: .8rem;
+}
+.knock-progress-card progress {
+  margin: .7rem 0 .2rem;
+  width: 100%;
+  height: .6rem;
+  accent-color: var(--sl-color-accent);
+}
+.knock-progress-card .progress-help {
+  font-size: .83rem;
+  color: var(--sl-color-gray-2);
+  margin-top: .4rem;
+}
+.knock-complete-button {
+  appearance: none;
+  border: 1px solid var(--sl-color-accent);
+  border-radius: .5rem;
+  padding: .62rem .9rem;
+  font: inherit;
+  font-weight: 650;
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+  cursor: pointer;
+}
+.knock-complete-button:hover { filter: brightness(1.12); }
+.knock-complete-button[aria-pressed=true] {
+  background: var(--sl-color-accent);
+  color: var(--sl-color-text-invert, #fff);
+}
+.knock-complete-button:focus-visible,
+.sl-markdown-content .knock-reveal summary:focus-visible,
+.course-card:focus-visible,
+.challenge-row:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 4px;
+}
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: .8rem;
+}
+.sl-markdown-content a.course-card, .sl-markdown-content a.challenge-row {
+  color: var(--sl-color-text);
+  text-decoration: none;
+}
+.course-card {
+  border: 1px solid var(--knock-border);
+  border-radius: .7rem;
+  display: block;
+  padding: 1.05rem;
+  transition: border-color .15s ease;
+}
+.course-card:hover, .challenge-row:hover { border-color: var(--sl-color-accent); }
+.course-card .chapter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: .8rem;
+  color: var(--sl-color-gray-2);
+  gap: .5rem;
+}
+.course-card .chapter-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: .6rem 0 .3rem;
+}
+.course-card .chapter-description {
+  font-size: .88rem;
+  line-height: 1.55;
+  color: var(--sl-color-gray-2);
+}
+.course-card .chapter-progress {
+  font-size: .8rem; color: var(--sl-color-accent-high);
+  margin-top: .75rem;
+}
+.challenge-list {
+  display: grid;
+  gap: .55rem;
+}
+.challenge-row {
+  border: 1px solid var(--knock-border);
+  border-radius: .55rem;
+  display: grid;
+  grid-template-columns: 1.6rem 2.6rem 1fr;
+  gap: .6rem;
+  align-items: start;
+  padding: .75rem .9rem;
+}
+.challenge-row .number { font-variant-numeric: tabular-nums; color: var(--sl-color-gray-2); }
+.challenge-row .status-mark { color: var(--sl-color-gray-3); font-size: 1.1rem; line-height: 1.45; }
+.challenge-row[data-completed=true] .status-mark { color: var(--sl-color-accent-high); }
+.chapter-nav {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+}
+@media (prefers-reduced-motion: reduce) { .course-card { transition: none; } }
